@@ -1168,7 +1168,7 @@
       // date boşsa "dateText" gösterilir. Tarihli bir madde geçince öncekiler de tamamlanmış sayılır.
       importantDates: [
         { key: "site", date: "2026-10-23T12:00:00+03:00", title: { tr: "Web sitesinin yayına alınması", en: "Website launched" }, desc: { tr: "Konu, amaç, kapsam, tarih ve yer bilgileri yayımlandı.", en: "Subject, purpose, scope, dates and venue published." } },
-        { key: "program", date: "2026-11-28T18:00:00+03:00", title: { tr: "Programın ve davetli konuşmacıların ilanı", en: "Programme and invited speakers announced" }, desc: { tr: "İki günlük oturum programı ve ana konuşmacılar yayımlandı.", en: "The two-day session programme and keynote speakers were published." } },
+        { key: "program", date: "2026-11-28T18:00:00+03:00", title: { tr: "Programın ilanı", en: "Programme announced" }, desc: { tr: "İki günlük oturum programı yayımlandı.", en: "The two-day session programme was published." } },
         { key: "committees", date: "", dateText: { tr: "Duyurulacak", en: "To be announced" }, title: { tr: "Bilim kurulunun ilanı", en: "Scientific committee announced" }, desc: { tr: "Bilim kurulu üyelerinin yayımlanması.", en: "Publication of scientific committee members." } },
         { key: "event", date: "2027-01-18T08:30:00+03:00", title: { tr: "Çalıştay", en: "Workshop" }, desc: { tr: "18–19 Ocak 2027 · Prof. Dr. A. Murat Demircioğlu Konferans Salonu, YTÜ Davutpaşa Kampüsü.", en: "18–19 January 2027 · Prof. Dr. A. Murat Demircioğlu Conference Hall, YTU Davutpaşa Campus." } },
         { key: "report", date: "", dateText: { tr: "Çalıştay sonrası", en: "After the workshop" }, title: { tr: "Sonuç raporunun yayımlanması", en: "Outcome report published" }, desc: { tr: "Çalıştay çıktılarının bu sitede herkese açık paylaşılması.", en: "Workshop outcomes shared openly on this website." } }
@@ -1176,13 +1176,17 @@
 
       // Üye: { title: "Prof. Dr.", name: "Ad Soyad", role: { tr: "Başkan", en: "Chair" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
       // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI üniversiteden olmalı.
-      committees: { organizing: [], scientific: [] },
+      committees: {
+        organizing: [
+          { title: "Prof. Dr.", name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: "Arş. Gör.", name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: "", name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
+        ],
+        scientific: []
+      },
 
       // Boşsa 4 "Belirlenecek" kartı gösterilir. { name, affiliation: { tr, en } } — özgeçmiş yerine yalnız unvan/kurum (hocanın isteği)
-      speakers: [
-        { name: "Marika Polisaari", affiliation: { tr: "Birleşmiş Milletler Çevre Programı (UNEP)", en: "United Nations Environment Programme (UNEP)" } },
-        { name: "Andreas Löschel", affiliation: { tr: "Ruhr-Universität Bochum", en: "Ruhr University Bochum" } } // kurum hocadan teyit edilmeli
-      ],
+      speakers: [],
 
       // Program (Ahmet Hoca, 28.11.2026). Tüm oturumlar: Prof. Dr. A. Murat Demircioğlu Konferans Salonu (İİBF).
       program: [
@@ -1218,10 +1222,10 @@
       news: [
         {
           date: "2026-11-28",
-          title: { tr: "Program ve davetli konuşmacılar açıklandı", en: "Programme and invited speakers announced" },
+          title: { tr: "Program açıklandı", en: "Programme announced" },
           text: {
-            tr: "İki günlük çalıştay programı yayımlandı. Ana konuşmalar Marika Polisaari (UNEP) ve Andreas Löschel tarafından yapılacaktır. Tüm oturumlar YTÜ İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda gerçekleştirilecektir.",
-            en: "The two-day workshop programme has been published. Keynote addresses will be delivered by Marika Polisaari (UNEP) and Andreas Löschel. All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the YTU Faculty of Economics and Administrative Sciences building."
+            tr: "İki günlük çalıştay programı yayımlandı. Tüm oturumlar YTÜ İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda gerçekleştirilecektir.",
+            en: "The two-day workshop programme has been published. All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the YTU Faculty of Economics and Administrative Sciences building."
           }
         },
         {
@@ -1273,7 +1277,6 @@
         { q: { tr: "Çalıştay kimlere yönelik?", en: "Who is the workshop for?" }, a: { tr: "Çalıştay; iktisat, enerji, çevre ve kamu politikası alanlarında çalışan akademisyenlere, araştırmacılara ve lisansüstü öğrencilere yöneliktir.", en: "The workshop is aimed at academics, researchers and graduate students in economics, energy, environment and public policy." } },
         { q: { tr: "Çalıştay nerede yapılacak?", en: "Where will the workshop take place?" }, a: { tr: "Tüm oturumlar Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde, İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.", en: "All sessions will be held in the Prof. Dr. A. Murat Demircioğlu Conference Hall, Faculty of Economics and Administrative Sciences building, Yildiz Technical University Davutpaşa Campus." } },
         { q: { tr: "Çalıştay hangi dilde yapılacak?", en: "What is the working language?" }, a: { tr: "Oturum dilleri daha sonra duyurulacaktır.", en: "Session languages will be announced later." } },
-        { q: { tr: "Nasıl iletişime geçebilirim?", en: "How can I get in touch?" }, a: { tr: "Sorularınız için info@wecep.net adresine yazabilirsiniz.", en: "For questions, please write to info@wecep.net." } },
         { q: { tr: "Çalıştay sonunda bir yayın olacak mı?", en: "Will there be a publication?" }, a: { tr: "Tartışmaların ve önerilerin derlendiği sonuç raporu bu sitede herkese açık olarak yayımlanacaktır.", en: "An outcome report compiling the discussions and recommendations will be published openly on this website." } }
       ],
 
@@ -1283,7 +1286,7 @@
         thanks: { tr: "Çalıştaya katkı sunan tüm konuşmacı ve katılımcılara teşekkür ederiz. Sonuç raporu bu sayfada yayımlanacaktır.", en: "Thank you to all speakers and participants. The outcome report will be published on this page." }
       },
 
-      contact: { email: "info@wecep.net" }
+      contact: { email: "" } // E-posta yönlendirmesi kurulunca "info@wecep.net" girin
     };
 
     // Hugeicons (stroke rounded, ücretsiz set) — yalnızca arayüz araçlarında kullanılır
