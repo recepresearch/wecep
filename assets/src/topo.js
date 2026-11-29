@@ -81,7 +81,7 @@ const d = lines.filter((l) => l.length > 6).map((l) => {
 }).join('');
 
 // Temaya göre iki renkli sürüm (CSS'te background-image olarak kullanılır; maske yok → kaydırma ucuz)
-const variants = { light: 'rgba(47,75,55,0.16)', dark: 'rgba(169,198,159,0.12)' };
+const variants = { light: 'rgba(27,39,80,0.13)', dark: 'rgba(201,183,143,0.12)' };
 for (const [name, color] of Object.entries(variants)) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice"><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   fs.writeFileSync(path.join(__dirname, '..', 'img', 'topo-' + name + '.svg'), svg);
