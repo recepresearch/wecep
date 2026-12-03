@@ -106,9 +106,9 @@
       --sun: #A69267;
       --sun-ink: #7D6A42;
       --sky: #4D6290;
+      --tile-filter: saturate(.35) contrast(.96) brightness(1.03);
       --topo-img: url(/assets/img/topo-light.svg);
       --topo-img-alt: url(/assets/img/topo-dark.svg);
-      --map-filter: saturate(.5) contrast(.95) brightness(1.02);
       --shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 1px 2px rgba(18, 26, 51, .04), 0 10px 30px -18px rgba(18, 26, 51, .18);
       --shadow-hover: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 4px rgba(18, 26, 51, .04), 0 22px 44px -22px rgba(18, 26, 51, .28);
 
@@ -135,9 +135,9 @@
       --sun: #C9B78F;
       --sun-ink: #C9B78F;
       --sky: #8FA3D1;
+      --tile-filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.35);
       --topo-img: url(/assets/img/topo-dark.svg);
       --topo-img-alt: url(/assets/img/topo-light.svg);
-      --map-filter: invert(.9) hue-rotate(180deg) saturate(.45) brightness(.95) contrast(.9);
       --shadow: 0 1px 0 rgba(255, 255, 255, .035) inset, 0 12px 32px -18px rgba(0, 0, 0, .7);
       --shadow-hover: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -22px rgba(0, 0, 0, .8);
     }
@@ -425,13 +425,16 @@
     .empty > *:not(.topo) { position: relative; }
     .empty h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.015em; }
     .empty p { margin: 10px auto 0; max-width: 42ch; color: var(--ink-3); font-size: 15.5px; }
-    .people { display: grid; gap: 12px; }
-    @media (min-width: 640px) { .people { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .people { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
-    .person { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
-    .avatar { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--bg-sunken); border: 1px solid var(--line); font-family: var(--serif); font-size: 16px; }
-    .person b { display: block; font-weight: 500; }
-    .person small { display: block; color: var(--ink-3); font-size: 14px; }
+    .members { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 1024px) { .members { grid-template-columns: repeat(4, 1fr); } }
+    .member { overflow: hidden; display: flex; flex-direction: column; }
+    .member .ph { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, var(--bg-sunken), color-mix(in oklab, var(--bg-sunken) 55%, var(--bg-elev))); }
+    .member .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .member .mono { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; color: var(--ink-3); }
+    .member .meta { padding: 16px 18px 18px; }
+    .member .meta small { display: block; min-height: 1.3em; font-size: 13px; color: var(--ink-3); }
+    .member .meta b { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; line-height: 1.3; }
+    .member .meta span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
     .speakers { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
     @media (min-width: 1024px) { .speakers.cols-4 { grid-template-columns: repeat(4, 1fr); } .speakers.cols-3 { grid-template-columns: repeat(3, 1fr); } }
     .speakers > .rv { display: flex; }
@@ -463,19 +466,50 @@
     .t-keynote { color: var(--sun-ink); } .t-session { color: var(--accent); } .t-panel { color: var(--sky); } .t-ceremony, .t-registration, .t-workshop { color: var(--ink-3); }
     .note { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
 
-    /* Mekân */
+    /* Mekân ve etkileşimli harita (Leaflet) */
     .venue-grid { display: grid; gap: 16px; }
-    @media (min-width: 980px) { .venue-grid { grid-template-columns: 1.25fr .75fr; } }
-    .map { overflow: hidden; min-height: 360px; padding: 0; }
-    .map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; filter: var(--map-filter); transition: filter .6s var(--ease); }
+    @media (min-width: 1024px) { .venue-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
     .stack { display: flex; flex-direction: column; gap: 16px; }
-    .info { padding: 24px 26px; }
-    .info b { display: block; font-weight: 500; }
-    .info p { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
-    .info small { display: block; margin-top: 10px; color: var(--ink-3); font-size: 14px; }
-    .transit { padding: 18px 26px; }
-    .transit b { display: block; font-weight: 500; font-size: 15.5px; }
-    .transit p { margin: 4px 0 0; color: var(--ink-3); font-size: 14.5px; }
+    .map-card { overflow: hidden; padding: 0; }
+    .map-host { height: 440px; background: var(--bg-sunken); }
+    @media (min-width: 1024px) { .map-host { height: 620px; } }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+    .map-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+    .lg { width: 10px; height: 10px; flex: none; border-radius: 50%; }
+    .lg.main { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 25%, transparent); }
+    .lg.metro, .pin.metro { background: var(--sky); }
+    .lg.transfer, .pin.transfer { background: var(--sun); }
+    .lg.airport, .pin.airport { background: var(--ink); }
+    .lg.hotel, .pin.hotel { background: #B0563E; }
+    .pin.gate { background: var(--ink-3); }
+    .pin { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--bg-elev); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+    .pin.main { width: 22px; height: 22px; border-width: 3px; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 22%, transparent), 0 2px 8px rgba(0, 0, 0, .3); }
+    .leaflet-container { font: inherit; background: var(--bg-sunken); }
+    .map-host .leaflet-tile-pane { filter: var(--tile-filter); }
+    .leaflet-control-zoom.leaflet-bar { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .leaflet-bar a, .leaflet-bar a:hover { width: 34px; height: 34px; line-height: 34px; background: var(--bg-elev); color: var(--ink); border-bottom-color: var(--line); }
+    .leaflet-control-attribution { font-size: 10.5px; color: var(--ink-3); background: color-mix(in oklab, var(--bg-elev) 85%, transparent) !important; }
+    .leaflet-control-attribution a { color: var(--ink-2); }
+    .leaflet-tooltip.pin-tip { padding: 5px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-elev); color: var(--ink); font-size: 12.5px; font-weight: 500; box-shadow: var(--shadow); }
+    .leaflet-tooltip.pin-tip::before { display: none; }
+    .leaflet-tooltip.pin-tip.main { border-color: transparent; background: var(--accent); color: var(--accent-ink); font-size: 13px; }
+    .place { padding: 22px 24px; }
+    .place b { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
+    .place p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+    .place small { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+    .route-card { padding: 10px; }
+    .route-body { padding: 18px 16px 16px; }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+    .steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+    .steps li::before { counter-increment: step; content: counter(step); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+    .steps p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+    .ln { display: inline-flex; align-items: center; height: 22px; margin-right: 8px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em; vertical-align: 1px; background: var(--accent); color: var(--accent-ink); }
+    .ln.walk { background: var(--bg-sunken); color: var(--ink-2); border: 1px solid var(--line); }
+    .route-meta { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .route-meta p { margin: 0 0 6px; font-size: 14px; color: var(--ink-3); }
+    .route-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .hotels { margin-top: clamp(40px, 5vw, 56px); }
+    .doc small + small { margin-top: 4px; }
 
     /* Destek */
     .support { display: grid; gap: 16px; }
@@ -529,6 +563,9 @@
   </style>
 
   <!-- Alpine.js (Collapse eklentisi çekirdekten önce) -->
+  <!-- Harita: Leaflet + OpenStreetMap karoları -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 </head>
@@ -778,15 +815,20 @@
           <p class="lead" x-text="L('committees.lead')"></p>
         </div>
 
-        <div class="people">
+        <!-- Fotoğraf: committees.organizing[].photo = "/assets/img/people/ad-soyad.jpg" (dikey, en az 800 px). Boşsa baş harfler görünür. -->
+        <div class="members">
           <template x-for="m in data.committees.organizing" :key="m.name">
-            <div class="card person">
-              <span class="avatar" x-text="initials(m.name)"></span>
-              <div>
-                <b><span style="color: var(--ink-3); font-weight: 400" x-show="m.title" x-text="t(m.title) + ' '"></span><span x-text="m.name"></span></b>
-                <small x-text="(m.role ? t(m.role) + ' · ' : '') + t(m.affiliation)"></small>
+            <article class="card member">
+              <div class="ph">
+                <img x-show="m.photo" :src="m.photo || null" :alt="m.name" loading="lazy" />
+                <span class="mono" x-show="!m.photo" x-text="initials(m.name)" aria-hidden="true"></span>
               </div>
-            </div>
+              <div class="meta">
+                <small x-text="m.title ? t(m.title) : (m.role ? t(m.role) : '')"></small>
+                <b x-text="m.name"></b>
+                <span x-text="t(m.affiliation)"></span>
+              </div>
+            </article>
           </template>
         </div>
       </div>
@@ -902,31 +944,70 @@
             <span class="eyebrow"><b>08</b><i></i><span x-text="L('venue.eyebrow')"></span></span>
             <h2 class="title" x-html="L('venue.title')"></h2>
           </div>
-          <p class="lead" x-text="t(data.venue.address)"></p>
+          <p class="lead" x-text="L('venue.lead')"></p>
         </div>
 
-        <div class="venue-grid">
-          <div class="rv">
-            <div class="card map" style="height: 100%">
-              <iframe :src="data.venue.mapEmbed" :title="t(data.venue.name)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="venue-grid" x-data="campusMap()">
+          <div class="card map-card">
+            <div class="map-host" x-ref="map" role="region" :aria-label="L('venue.mapLabel')"></div>
+            <div class="map-legend">
+              <span><i class="lg main"></i><span x-text="L('venue.lg.main')"></span></span>
+              <span><i class="lg metro"></i><span x-text="L('venue.lg.metro')"></span></span>
+              <span><i class="lg transfer"></i><span x-text="L('venue.lg.transfer')"></span></span>
+              <span><i class="lg airport"></i><span x-text="L('venue.lg.airport')"></span></span>
+              <span x-show="data.hotels.length"><i class="lg hotel"></i><span x-text="L('venue.lg.hotel')"></span></span>
             </div>
           </div>
-          <div class="stack rv">
-            <div class="card info">
+
+          <div class="stack">
+            <div class="card place">
               <b x-text="t(data.venue.hall)"></b>
-              <p x-text="t(data.venue.hallNote) + ' · ' + t(data.venue.name)"></p>
+              <p x-text="t(data.venue.hallNote)"></p>
               <small x-text="t(data.venue.address)"></small>
+              <div class="route-actions">
+                <a class="btn btn-ghost sm" :href="data.venue.placeLink" target="_blank" rel="noopener"><span x-text="L('venue.openMap')"></span><span class="ico" x-html="icon('external')"></span></a>
+              </div>
             </div>
-            <div class="list">
-              <template x-for="tr in data.venue.transport" :key="tr.key">
-                <div class="transit"><b x-text="t(tr.title)"></b><p x-text="t(tr.desc)"></p></div>
+
+            <div class="card route-card">
+              <div class="seg block" role="tablist" x-data="segmented()" x-effect="lang; route; $nextTick(() => update($el))">
+                <span class="thumb" :style="thumb" aria-hidden="true"></span>
+                <template x-for="r in data.venue.routes" :key="r.id">
+                  <button type="button" role="tab" :aria-selected="route === r.id" @click="route = r.id" x-text="t(r.label)"></button>
+                </template>
+              </div>
+              <template x-for="r in data.venue.routes" :key="'rb-' + r.id">
+                <div class="route-body" role="tabpanel" x-show="route === r.id">
+                  <ol class="steps">
+                    <template x-for="(st, si) in r.steps" :key="si">
+                      <li><p><span class="ln" :class="{ walk: st.walk }" x-text="t(st.line)"></span><span x-text="t(st.text)"></span></p></li>
+                    </template>
+                  </ol>
+                  <div class="route-meta" x-show="r.notes && r.notes.length">
+                    <template x-for="(nt, ni) in (r.notes || [])" :key="ni"><p x-text="t(nt)"></p></template>
+                  </div>
+                  <div class="route-actions">
+                    <a class="btn btn-primary sm" :href="directionsLink(r)" target="_blank" rel="noopener"><span x-text="L('venue.directions')"></span><span class="ico" x-html="icon('external')"></span></a>
+                  </div>
+                </div>
               </template>
             </div>
-            <a class="btn btn-ghost" :href="data.venue.mapLink" target="_blank" rel="noopener">
-              <span x-text="L('venue.directions')"></span><span class="ico" x-html="icon('external')"></span>
-            </a>
           </div>
         </div>
+
+        <!-- Konaklama: data.hotels doldurulunca görünür (haritada da işaretlenir) -->
+        <div class="hotels" x-show="data.hotels.length" x-cloak>
+          <div class="spk-head"><h3 x-text="L('venue.hotels')"></h3></div>
+          <div class="list">
+            <template x-for="h in data.hotels" :key="h.name">
+              <div class="doc">
+                <div><b x-text="h.name"></b><small x-text="t(h.address)"></small><small x-show="h.note" x-text="h.note ? t(h.note) : ''"></small></div>
+                <a class="btn btn-ghost sm" x-show="h.url" :href="h.url || null" target="_blank" rel="noopener" x-text="L('venue.website')"></a>
+              </div>
+            </template>
+          </div>
+        </div>
+        <p class="note" x-text="L('venue.disclaimer')"></p>
       </div>
     </section>
 
@@ -1182,10 +1263,10 @@
       // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI kurumdan olmalı.
       committees: {
         organizing: [
-          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
+          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", photo: "", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", photo: "", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
+          { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", photo: "", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { name: "Selahattin İlhan", photo: "", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
         ]
       },
 
@@ -1254,14 +1335,84 @@
         address: { tr: "Çifte Havuzlar Mah., Davutpaşa Kampüsü, 34220 Esenler/İstanbul", en: "Çifte Havuzlar Mah., Davutpaşa Campus, 34220 Esenler, Istanbul, Türkiye" },
         hall: { tr: "Prof. Dr. A. Murat Demircioğlu Konferans Salonu", en: "Prof. Dr. A. Murat Demircioğlu Conference Hall" },
         hallNote: { tr: "İktisadi ve İdari Bilimler Fakültesi (İİBF) binası", en: "Faculty of Economics and Administrative Sciences (FEAS) building" },
-        mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=28.8836%2C41.0186%2C28.9046%2C41.0316&layer=mapnik&marker=41.025615%2C28.89368",
-        mapLink: "https://www.openstreetmap.org/?mlat=41.025615&mlon=28.89368#map=16/41.025615/28.89368",
-        transport: [
-          { key: "m1a", title: { tr: "Metro (M1A)", en: "Metro (M1A)" }, desc: { tr: "M1A Yenikapı–Atatürk Havalimanı hattındaki Davutpaşa–YTÜ istasyonu kampüse yürüme mesafesindedir.", en: "Davutpaşa–YTÜ station on the M1A Yenikapı–Atatürk Airport line is within walking distance of the campus." } },
-          { key: "marmaray", title: { tr: "Marmaray ve Yenikapı Aktarması", en: "Marmaray via Yenikapı" }, desc: { tr: "Marmaray veya M2 hattıyla Yenikapı'ya ulaşıp M1A hattına aktarma yapabilirsiniz.", en: "Take Marmaray or the M2 line to Yenikapı and transfer to the M1A line." } },
-          { key: "bus", title: { tr: "Otogar ve Metrobüs", en: "Bus Terminal and Metrobus" }, desc: { tr: "Esenler Otogarı, M1A hattında kampüse bir durak uzaklıktadır. Metrobüs kullananlar Cevizlibağ durağında M1A hattına aktarma yapabilir.", en: "Esenler Bus Terminal is one stop from the campus on the M1A line. Metrobus passengers can transfer to the M1A line at Cevizlibağ." } }
+        placeLink: "https://www.google.com/maps/search/?api=1&query=41.02949,28.892631",
+
+        // Haritadaki noktalar. Koordinatlar OpenStreetMap (Nominatim) kayıtlarından alındı (2026-12-03).
+        // kind: main (çalıştay yeri) · metro · transfer (aktarma) · airport · gate (kampüs kapısı)
+        points: {
+          iibf:       { at: [41.02949, 28.892631],   kind: "main",     name: { tr: "YTÜ İİBF", en: "YTU FEAS" } },
+          gate:       { at: [41.02092, 28.898247],   kind: "gate",     name: { tr: "Ana Giriş Kapısı", en: "Main Gate" } },
+          davutpasa:  { at: [41.020219, 28.900375],  kind: "metro",    name: { tr: "Davutpaşa–YTÜ (M1A)", en: "Davutpaşa–YTÜ (M1A)" } },
+          otogar:     { at: [41.04013, 28.894565],   kind: "transfer", name: { tr: "Esenler Otogarı (M1A)", en: "Esenler Bus Terminal (M1A)" } },
+          yenikapi:   { at: [41.005778, 28.950517],  kind: "transfer", name: { tr: "Yenikapı (M1A · M2 · Marmaray)", en: "Yenikapı (M1A · M2 · Marmaray)" } },
+          gayrettepe: { at: [41.069033, 29.011119],  kind: "transfer", name: { tr: "Gayrettepe (M2 · M11)", en: "Gayrettepe (M2 · M11)" } },
+          ayrilik:    { at: [41.000077, 29.030335],  kind: "transfer", name: { tr: "Ayrılık Çeşmesi (M4 · Marmaray)", en: "Ayrılık Çeşmesi (M4 · Marmaray)" } },
+          ist:        { at: [41.255933, 28.742556],  kind: "airport",  name: { tr: "İstanbul Havalimanı (IST)", en: "Istanbul Airport (IST)" } },
+          saw:        { at: [40.90657, 29.311459],   kind: "airport",  name: { tr: "Sabiha Gökçen Havalimanı (SAW)", en: "Sabiha Gökçen Airport (SAW)" } }
+        },
+
+        // Güzergâhlar. paths: haritada kesikli çizgiyle bağlanan nokta dizileri (şematik), fit: görünüme sığdırılacak noktalar.
+        // Hat bilgileri doğrulandı (2026-12-03): M11 ↔ M2 Gayrettepe; M4 ↔ Marmaray Ayrılık Çeşmesi; M1A sırası Otogar–Terazidere–Davutpaşa-YTÜ–Merter–Zeytinburnu.
+        routes: [
+          {
+            id: "campus", label: { tr: "Kampüs", en: "Campus" }, mode: "transit", maxZoom: 16,
+            paths: [["davutpasa", "gate", "iibf"]], fit: ["davutpasa", "gate", "iibf"],
+            steps: [
+              { line: { tr: "M1A", en: "M1A" }, text: { tr: "M1A Yenikapı–Atatürk Havalimanı hattıyla Davutpaşa–YTÜ istasyonunda inin.", en: "Take the M1A Yenikapı–Atatürk Airport line and get off at Davutpaşa–YTÜ station." } },
+              { walk: true, line: { tr: "Yürüyüş", en: "Walk" }, text: { tr: "İstasyonun üst geçidini kullanarak YTÜ Davutpaşa Ana Giriş Kapısı'na geçin.", en: "Use the station footbridge to reach the YTU Davutpaşa Main Gate." } },
+              { walk: true, line: { tr: "Yürüyüş", en: "Walk" }, text: { tr: "Kampüs içinden kuzeybatı yönünde yaklaşık 1,3 km yürüyerek konferans salonunun bulunduğu İİBF binasına ulaşın.", en: "Walk about 1.3 km northwest through the campus to the FEAS building, where the conference hall is located." } }
+            ],
+            notes: [
+              { tr: "Ana Giriş Kapısı'ndan İİBF binasına yürüyüş yaklaşık 15–20 dakika sürer.", en: "The walk from the Main Gate to the FEAS building takes about 15–20 minutes." }
+            ]
+          },
+          {
+            id: "ist", label: { tr: "İstanbul Havalimanı", en: "Istanbul Airport" }, mode: "transit", maxZoom: 12,
+            origin: { tr: "İstanbul Havalimanı", en: "Istanbul Airport" },
+            paths: [["ist", "gayrettepe", "yenikapi", "davutpasa", "gate", "iibf"]], fit: ["ist", "gayrettepe", "yenikapi", "iibf"],
+            steps: [
+              { line: { tr: "M11", en: "M11" }, text: { tr: "İstanbul Havalimanı istasyonundan M11 hattıyla Gayrettepe istasyonuna gidin.", en: "From Istanbul Airport station, take the M11 line to Gayrettepe." } },
+              { line: { tr: "M2", en: "M2" }, text: { tr: "Gayrettepe'de M2 Yenikapı–Hacıosman hattına aktarma yaparak Yenikapı'da inin.", en: "At Gayrettepe, transfer to the M2 Yenikapı–Hacıosman line and get off at Yenikapı." } },
+              { line: { tr: "M1A", en: "M1A" }, text: { tr: "Yenikapı'da M1A hattına aktarma yaparak Davutpaşa–YTÜ istasyonunda inin.", en: "At Yenikapı, transfer to the M1A line and get off at Davutpaşa–YTÜ station." } },
+              { walk: true, line: { tr: "Yürüyüş", en: "Walk" }, text: { tr: "Ana Giriş Kapısı'ndan kampüse girerek İİBF binasına yürüyün (yaklaşık 15–20 dakika).", en: "Enter the campus through the Main Gate and walk to the FEAS building (about 15–20 minutes)." } }
+            ],
+            notes: [
+              { tr: "Toplu taşımayla toplam yolculuk süresi yaklaşık 1 saat 30 dakikadır.", en: "The total journey by public transport takes about 1 hour 30 minutes." },
+              { tr: "Alternatif olarak HAVAİST otobüsleriyle Esenler Otogarı'na gidip M1A hattıyla iki durak sonra Davutpaşa–YTÜ istasyonunda inebilirsiniz.", en: "Alternatively, take a HAVAİST bus to Esenler Bus Terminal and ride the M1A line two stops to Davutpaşa–YTÜ station." },
+              { tr: "Taksiyle yolculuk trafiğe bağlı olarak yaklaşık 45–60 dakika sürer.", en: "A taxi ride takes about 45–60 minutes, depending on traffic." }
+            ]
+          },
+          {
+            id: "saw", label: { tr: "Sabiha Gökçen", en: "Sabiha Gökçen" }, mode: "transit", maxZoom: 12,
+            origin: { tr: "Sabiha Gökçen Havalimanı", en: "Sabiha Gökçen Airport" },
+            paths: [["saw", "ayrilik", "yenikapi", "davutpasa", "gate", "iibf"]], fit: ["saw", "ayrilik", "yenikapi", "iibf"],
+            steps: [
+              { line: { tr: "M4", en: "M4" }, text: { tr: "Sabiha Gökçen Havalimanı istasyonundan M4 hattıyla Ayrılık Çeşmesi istasyonuna gidin.", en: "From Sabiha Gökçen Airport station, take the M4 line to Ayrılık Çeşmesi." } },
+              { line: { tr: "Marmaray", en: "Marmaray" }, text: { tr: "Ayrılık Çeşmesi'nde Halkalı yönündeki Marmaray'a aktarma yaparak Yenikapı'da inin.", en: "At Ayrılık Çeşmesi, transfer to Marmaray toward Halkalı and get off at Yenikapı." } },
+              { line: { tr: "M1A", en: "M1A" }, text: { tr: "Yenikapı'da M1A hattına aktarma yaparak Davutpaşa–YTÜ istasyonunda inin.", en: "At Yenikapı, transfer to the M1A line and get off at Davutpaşa–YTÜ station." } },
+              { walk: true, line: { tr: "Yürüyüş", en: "Walk" }, text: { tr: "Ana Giriş Kapısı'ndan kampüse girerek İİBF binasına yürüyün (yaklaşık 15–20 dakika).", en: "Enter the campus through the Main Gate and walk to the FEAS building (about 15–20 minutes)." } }
+            ],
+            notes: [
+              { tr: "Toplu taşımayla toplam yolculuk süresi yaklaşık 1 saat 45 dakikadır.", en: "The total journey by public transport takes about 1 hour 45 minutes." },
+              { tr: "Taksiyle yolculuk trafiğe bağlı olarak yaklaşık 60–90 dakika sürer.", en: "A taxi ride takes about 60–90 minutes, depending on traffic." }
+            ]
+          },
+          {
+            id: "city", label: { tr: "Şehir İçi", en: "Within Istanbul" }, mode: "transit", maxZoom: 14,
+            paths: [["yenikapi", "davutpasa"], ["otogar", "davutpasa"], ["davutpasa", "gate", "iibf"]], fit: ["yenikapi", "otogar", "iibf"],
+            steps: [
+              { line: { tr: "Marmaray", en: "Marmaray" }, text: { tr: "Marmaray kullananlar Yenikapı'da M1A hattına aktarma yapabilir.", en: "Marmaray passengers can transfer to the M1A line at Yenikapı." } },
+              { line: { tr: "Metrobüs", en: "Metrobus" }, text: { tr: "Metrobüs kullananlar Zeytinburnu'nda M1A hattına aktarma yaparak Yenikapı yönünde iki durak sonra Davutpaşa–YTÜ istasyonunda inebilir.", en: "Metrobus passengers can transfer to the M1A line at Zeytinburnu and ride two stops toward Yenikapı to Davutpaşa–YTÜ station." } },
+              { line: { tr: "Otogar", en: "Bus Terminal" }, text: { tr: "Esenler Otogarı'ndan M1A hattıyla iki durak sonra Davutpaşa–YTÜ istasyonunda inin.", en: "From Esenler Bus Terminal, ride the M1A line two stops to Davutpaşa–YTÜ station." } },
+              { walk: true, line: { tr: "Yürüyüş", en: "Walk" }, text: { tr: "Ana Giriş Kapısı'ndan kampüse girerek İİBF binasına yürüyün (yaklaşık 15–20 dakika).", en: "Enter the campus through the Main Gate and walk to the FEAS building (about 15–20 minutes)." } }
+            ]
+          }
         ]
       },
+
+      // Konaklama (liste gelince doldurun; boşsa bölüm gizlenir). Haritada da işaretlenir.
+      // { name: "Otel Adı", at: [enlem, boylam], url: "https://...", address: { tr, en }, note: { tr: "Ulaşım: ...", en: "Getting there: ..." } }
+      hotels: [],
 
       // Destekler: içerik hazırlanıyor. TÜBİTAK desteği kesinleşirse logo kurumsal standarda uygun eklenmeli (2223-B çağrı md. 8.5).
       support: {
@@ -1341,7 +1492,13 @@
         'program.day': 'Gün', 'program.note': 'Programda yapılacak değişiklikler Duyurular bölümünde paylaşılacaktır.',
         'type.keynote': 'Ana Konuşma', 'type.session': 'Oturum', 'type.panel': 'Panel',
         'news.eyebrow': 'Duyurular', 'news.title': 'Güncel <em>Duyurular</em>', 'news.lead': 'Çalıştayla ilgili tüm duyurular bu bölümde yayımlanmaktadır.',
-        'venue.eyebrow': 'Mekân ve ulaşım', 'venue.title': 'Davutpaşa <em>Kampüsü</em>', 'venue.directions': 'Yol tarifi al',
+        'venue.eyebrow': 'Mekân ve ulaşım', 'venue.title': 'Davutpaşa <em>Kampüsü</em>',
+        'venue.lead': "Çalıştay, YTÜ Davutpaşa Kampüsü'ndeki İktisadi ve İdari Bilimler Fakültesi binasında yapılacaktır. Havalimanlarından ve şehir içinden ulaşım bilgileri aşağıda yer almaktadır.",
+        'venue.mapLabel': 'Kampüs ve ulaşım haritası',
+        'venue.lg.main': 'YTÜ İİBF (çalıştay yeri)', 'venue.lg.metro': 'Metro istasyonu', 'venue.lg.transfer': 'Aktarma noktası', 'venue.lg.airport': 'Havalimanı', 'venue.lg.hotel': 'Konaklama',
+        'venue.openMap': "Google Haritalar'da aç", 'venue.directions': 'Google Haritalar ile yol tarifi al',
+        'venue.hotels': 'Konaklama', 'venue.website': 'Web sitesi',
+        'venue.disclaimer': 'Süreler yaklaşıktır. Haritadaki kesikli çizgiler güzergâhları şematik olarak gösterir; güncel sefer bilgileri için metro.istanbul ve hava.ist adreslerine bakınız.',
         'support.eyebrow': 'Destekler', 'support.title': 'Çalıştay <em>Destekleri</em>',
         'support.lead': 'Çalıştaya destek veren kurum ve kuruluşlar bu bölümde yer alacaktır.',
         'support.status': 'İçerik hazırlanıyor', 'support.pendingTitle': 'Destek bilgileri yakında yayımlanacaktır',
@@ -1383,7 +1540,13 @@
         'program.day': 'Day', 'program.note': 'Any changes to the program will be announced in the News section.',
         'type.keynote': 'Keynote', 'type.session': 'Session', 'type.panel': 'Panel',
         'news.eyebrow': 'News', 'news.title': 'Latest <em>News</em>', 'news.lead': 'All announcements about the workshop are published in this section.',
-        'venue.eyebrow': 'Venue and travel', 'venue.title': 'Davutpaşa <em>Campus</em>', 'venue.directions': 'Get directions',
+        'venue.eyebrow': 'Venue and travel', 'venue.title': 'Davutpaşa <em>Campus</em>',
+        'venue.lead': 'The workshop will be held in the Faculty of Economics and Administrative Sciences building at YTU Davutpaşa Campus. Directions from the airports and within the city are given below.',
+        'venue.mapLabel': 'Campus and transportation map',
+        'venue.lg.main': 'YTU FEAS (workshop venue)', 'venue.lg.metro': 'Metro station', 'venue.lg.transfer': 'Transfer point', 'venue.lg.airport': 'Airport', 'venue.lg.hotel': 'Accommodation',
+        'venue.openMap': 'Open in Google Maps', 'venue.directions': 'Get directions in Google Maps',
+        'venue.hotels': 'Accommodation', 'venue.website': 'Website',
+        'venue.disclaimer': 'Travel times are approximate. Dashed lines on the map show routes schematically; for current schedules, see metro.istanbul and hava.ist.',
         'support.eyebrow': 'Support', 'support.title': 'Workshop <em>Support</em>',
         'support.lead': 'Institutions and organizations supporting the workshop will be listed in this section.',
         'support.status': 'Content in preparation', 'support.pendingTitle': 'Support information will be published soon',
@@ -1419,6 +1582,63 @@
             w = window.innerWidth;
             requestAnimationFrame(run);
           }, { passive: true });
+        }
+      };
+    }
+
+    // Etkileşimli kampüs ve ulaşım haritası (Leaflet).
+    // Harita nesnesi Alpine verisinin dışında tutulur: Alpine'in reaktif proxy'si Leaflet'i bozar.
+    let campusMapState = null;
+    function campusMap() {
+      return {
+        route: 'campus',
+        init() {
+          const start = () => {
+            if (!window.L) return setTimeout(start, 120);
+            const P = this.data.venue.points;
+            // Sayfa kaydırmasını engellememek için: tekerlekle yakınlaştırma kapalı, mobilde tek parmakla sürükleme kapalı (+/- düğmeleri var)
+            const map = L.map(this.$refs.map, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomSnap: 1 });
+            // Altlık: OpenStreetMap karoları (anahtar gerektirmez). Tema uyumu CSS filtresiyle (--tile-filter).
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              maxZoom: 19,
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları'
+            }).addTo(map);
+            const addPin = (at, kind, label) => {
+              const size = kind === 'main' ? 22 : 14;
+              const icon = L.divIcon({ className: '', html: '<div class="pin ' + kind + '"></div>', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+              L.marker(at, { icon, title: label, keyboard: false }).addTo(map)
+                .bindTooltip(label, { className: 'pin-tip ' + kind, direction: 'top', offset: [0, -size / 2 - 2], permanent: kind === 'main' });
+            };
+            Object.values(P).forEach((p) => addPin(p.at, p.kind, this.t(p.name)));
+            (this.data.hotels || []).forEach((h) => addPin(h.at, 'hotel', h.name));
+            campusMapState = { map, layer: L.layerGroup().addTo(map) };
+            this.draw(false);
+            this.$watch('route', () => this.draw(true));
+            this.$watch('theme', () => this.draw(false));
+            setTimeout(() => map.invalidateSize(), 300);
+            window.addEventListener('resize', () => map.invalidateSize(), { passive: true });
+          };
+          start();
+        },
+        draw(animate) {
+          const st = campusMapState;
+          if (!st) return;
+          const P = this.data.venue.points;
+          const r = this.data.venue.routes.find((x) => x.id === this.route);
+          const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+          st.layer.clearLayers();
+          (r.paths || []).forEach((path) => L.polyline(path.map((id) => P[id].at), { color, weight: 3, opacity: .9, dashArray: '1 8', lineCap: 'round' }).addTo(st.layer));
+          const bounds = L.latLngBounds(r.fit.map((id) => P[id].at));
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const opts = { padding: [48, 48], maxZoom: r.maxZoom || 15 };
+          if (animate && !reduce) st.map.flyToBounds(bounds, Object.assign({ duration: 0.8 }, opts));
+          else st.map.fitBounds(bounds, opts);
+        },
+        // Google Haritalar yol tarifi: varış her zaman İİBF binası
+        directionsLink(r) {
+          const dest = this.data.venue.points.iibf.at.join(',');
+          const origin = r.origin ? '&origin=' + encodeURIComponent(this.t(r.origin)) : '';
+          return 'https://www.google.com/maps/dir/?api=1' + origin + '&destination=' + dest + '&travelmode=' + (r.mode || 'transit');
         }
       };
     }
