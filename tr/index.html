@@ -12,10 +12,10 @@
   -->
   <!-- i18n-head -->
   <title>WECEP 2027 · Çevre, Temiz Enerji ve Ekonomi Politikası Çalıştayı</title>
-  <meta name="description" content="Workshop on Environment, Clean Energy, and Economic Policy (WECEP 2027) — 18–19 Ocak 2027, Yıldız Teknik Üniversitesi Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
+  <meta name="description" content="Workshop on Environment, Clean Energy, and Economic Policy (WECEP 2027), 18–19 Ocak 2027, Yıldız Teknik Üniversitesi Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
   <link rel="canonical" href="https://wecep.net/tr/" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://wecep.net/tr/" />
   <meta property="og:description" content="18–19 Ocak 2027 · YTÜ Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
   <meta property="og:image:alt" content="WECEP 2027 çalıştay görseli" />
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Workshop on Environment, Clean Energy, and Economic Policy · WECEP 2027" />
-  <meta name="twitter:description" content="18–19 January 2027 · Yildiz Technical University, Davutpaşa Campus, Istanbul." />
+  <meta name="twitter:description" content="January 18–19, 2027 · Yildiz Technical University, Davutpaşa Campus, Istanbul." />
   <meta name="twitter:image" content="https://wecep.net/assets/img/og-image.png" />
 
   <script type="application/ld+json">
@@ -427,14 +427,23 @@
     .empty p { margin: 10px auto 0; max-width: 42ch; color: var(--ink-3); font-size: 15.5px; }
     .people { display: grid; gap: 12px; }
     @media (min-width: 640px) { .people { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .people { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .people { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
     .person { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
     .avatar { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--bg-sunken); border: 1px solid var(--line); font-family: var(--serif); font-size: 16px; }
     .person b { display: block; font-weight: 500; }
     .person small { display: block; color: var(--ink-3); font-size: 14px; }
     .speakers { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 1024px) { .speakers { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .speakers.cols-4 { grid-template-columns: repeat(4, 1fr); } .speakers.cols-3 { grid-template-columns: repeat(3, 1fr); } }
     .speakers > .rv { display: flex; }
+    .speakers.cols-3 .speaker { aspect-ratio: auto; min-height: 168px; } /* mobil: içerik sığsın */
+    @media (min-width: 1024px) { .speakers.cols-3 .speaker { aspect-ratio: 16 / 10; min-height: 0; } }
+    .spk-group + .spk-group { margin-top: clamp(48px, 6vw, 72px); }
+    .spk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .spk-head h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.8rem); letter-spacing: -.015em; }
+    .spk-head span { font-size: 13.5px; color: var(--ink-3); }
+    .pending { padding: clamp(40px, 6vw, 64px) clamp(24px, 4vw, 44px); text-align: left; }
+    .pending h3 { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.015em; }
+    .pending p { margin: 10px 0 0; max-width: 56ch; color: var(--ink-2); }
     .speaker { flex: 1; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; overflow: hidden; background: linear-gradient(160deg, var(--bg-elev), var(--bg-sunken)); }
     .speaker .n { font-family: var(--serif); font-style: italic; color: var(--ink-3); }
     .speaker b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.01em; }
@@ -562,7 +571,7 @@
     <div class="sheet" x-show="menuOpen" x-cloak @click.outside="menuOpen = false" @keydown.escape.window="menuOpen = false"
          x-transition:enter="t-fade" x-transition:enter-start="t-from" x-transition:enter-end="t-to"
          x-transition:leave="t-fade" x-transition:leave-start="t-to" x-transition:leave-end="t-from">
-      <template x-for="link in primaryNav.concat(secondaryNav)" :key="'m-' + link.id">
+      <template x-for="link in navItems" :key="'m-' + link.id">
         <a :href="'#' + link.id" @click="menuOpen = false">
           <span x-text="L(link.key)"></span>
           <span class="ico" x-html="icon('arrow')"></span>
@@ -625,12 +634,12 @@
             </div>
             <!-- Canlı -->
             <div class="card count" x-show="phase === 'live'" x-cloak>
-              <div class="count-top"><span x-text="L('live.now')"></span><span class="num" x-text="istanbulNow.time"></span></div>
+              <div class="count-top"><span x-text="L('live.now')"></span><span class="num" x-text="fmtTime(istanbulNow.time)"></span></div>
               <template x-for="(s, si) in liveNow" :key="'now-' + si">
                 <p style="margin: 14px 0 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; letter-spacing: -.015em" x-text="t(s.title)"></p>
               </template>
               <p x-show="liveNow.length === 0" style="margin: 14px 0 0; color: var(--ink-2)" x-text="L('live.nothingNow')"></p>
-              <p x-show="liveNext" style="margin: 14px 0 0; font-size: 14.5px; color: var(--ink-3)" x-text="liveNext ? L('live.next') + ' · ' + liveNext.start + ' · ' + t(liveNext.title) : ''"></p>
+              <p x-show="liveNext" style="margin: 14px 0 0; font-size: 14.5px; color: var(--ink-3)" x-text="liveNext ? L('live.next') + ' · ' + fmtTime(liveNext.start) + ' · ' + t(liveNext.title) : ''"></p>
             </div>
             <!-- Arşiv -->
             <div class="card count" x-show="phase === 'archive'" x-cloak>
@@ -769,43 +778,16 @@
           <p class="lead" x-text="L('committees.lead')"></p>
         </div>
 
-        <div>
-          <div class="bar-top">
-            <div class="seg" role="tablist" x-data="segmented()" x-effect="lang; committeeTab; $nextTick(() => update($el))">
-              <span class="thumb" :style="thumb" aria-hidden="true"></span>
-              <template x-for="tab in committeeTabs" :key="tab.id">
-                <button type="button" role="tab" :aria-selected="committeeTab === tab.id" @click="committeeTab = tab.id; search = ''">
-                  <span x-text="L(tab.key)"></span>
-                  <span class="num" style="margin-left: 6px; opacity: .55" x-show="data.committees[tab.id].length" x-text="data.committees[tab.id].length"></span>
-                </button>
-              </template>
-            </div>
-            <label class="search" x-show="data.committees[committeeTab].length > 6" x-transition.opacity>
-              <span class="sr-only" x-text="L('committees.search')"></span>
-              <input type="search" x-model="search" :placeholder="L('committees.search')" />
-            </label>
-          </div>
-
-          <div class="people" x-show="committeeFiltered.length > 0">
-            <template x-for="m in committeeFiltered" :key="committeeTab + m.name">
-              <div class="card person">
-                <span class="avatar" x-text="initials(m.name)"></span>
-                <div>
-                  <b><span style="color: var(--ink-3); font-weight: 400" x-text="m.title + ' '"></span><span x-text="m.name"></span></b>
-                  <small x-text="(m.role ? t(m.role) + ' · ' : '') + t(m.affiliation)"></small>
-                </div>
+        <div class="people">
+          <template x-for="m in data.committees.organizing" :key="m.name">
+            <div class="card person">
+              <span class="avatar" x-text="initials(m.name)"></span>
+              <div>
+                <b><span style="color: var(--ink-3); font-weight: 400" x-show="m.title" x-text="t(m.title) + ' '"></span><span x-text="m.name"></span></b>
+                <small x-text="(m.role ? t(m.role) + ' · ' : '') + t(m.affiliation)"></small>
               </div>
-            </template>
-          </div>
-
-          <div class="card empty" x-show="data.committees[committeeTab].length === 0">
-            <div class="topo" aria-hidden="true"></div>
-            <h3 x-text="L('committees.tbaTitle')"></h3>
-            <p x-text="L('committees.tbaText')"></p>
-          </div>
-          <div class="card empty" x-show="data.committees[committeeTab].length > 0 && committeeFiltered.length === 0" x-cloak>
-            <p x-text="L('committees.empty')"></p>
-          </div>
+            </div>
+          </template>
         </div>
       </div>
     </section>
@@ -821,19 +803,28 @@
           <p class="lead" x-text="L('speakers.lead')"></p>
         </div>
 
-        <div class="speakers">
-          <template x-for="(sp, i) in (data.speakers.length ? data.speakers : [{}, {}, {}, {}])" :key="'sp-' + i">
-            <div class="rv">
-              <article class="card lift speaker">
-                <span class="n num" x-text="String(i + 1).padStart(2, '0')"></span>
-                <div>
-                  <b x-text="sp.name || L('speakers.tba')"></b>
-                  <small x-text="sp.name ? t(sp.affiliation) : L('speakers.tbaNote')"></small>
-                </div>
-              </article>
+        <!-- Gruplar: Ana konuşmacılar (4), Panelistler (2×3), Davetli konuşmacılar (3×3). Slot sayıları speakerGroups içinde. -->
+        <template x-for="g in speakerGroups" :key="g.id">
+          <div class="spk-group" :id="'spk-' + g.id">
+            <div class="spk-head">
+              <h3 x-text="L(g.key)"></h3>
+              <span class="num" x-text="data.speakers[g.id].length + ' / ' + g.slots"></span>
             </div>
-          </template>
-        </div>
+            <div class="speakers" :class="'cols-' + g.cols">
+              <template x-for="(sp, i) in slotList(g)" :key="g.id + '-' + i">
+                <div class="rv">
+                  <article class="card lift speaker">
+                    <span class="n num" x-text="String(i + 1).padStart(2, '0')"></span>
+                    <div>
+                      <b x-text="sp.name ? (sp.title ? t(sp.title) + ' ' : '') + sp.name : L('speakers.tba')"></b>
+                      <small x-text="sp.name ? t(sp.affiliation) : L('speakers.tbaNote')"></small>
+                    </div>
+                  </article>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -854,7 +845,7 @@
               <span class="thumb" :style="thumb" aria-hidden="true"></span>
               <template x-for="(day, i) in data.program" :key="day.date">
                 <button type="button" role="tab" :aria-selected="dayTab === i" @click="dayTab = i">
-                  <span x-text="L('program.day') + ' ' + (i + 1)"></span>
+                  <span x-text="dayLabel(i)"></span>
                   <span style="opacity: .55; margin-left: 6px" x-text="formatDate(day.date, true)"></span>
                 </button>
               </template>
@@ -864,9 +855,9 @@
           <div class="list">
             <template x-for="(s, i) in data.program[dayTab].sessions" :key="dayTab + '-' + i">
               <div class="slot" :class="{ break: s.type === 'break', 'is-live': isLiveSession(s) }">
-                <span class="time" x-text="s.start + ' – ' + s.end"></span>
+                <span class="time" x-text="fmtTime(s.start) + '–' + fmtTime(s.end)"></span>
                 <div>
-                  <span class="type" :class="'t-' + s.type" x-show="s.type !== 'break'" x-text="isLiveSession(s) ? L('live.badge') + ' · ' + L('type.' + s.type) : L('type.' + s.type)"></span>
+                  <span class="type" :class="'t-' + s.type" x-show="typeLabel(s)" x-text="isLiveSession(s) ? L('live.badge') + ' · ' + typeLabel(s) : typeLabel(s)"></span>
                   <h3 x-text="t(s.title)"></h3>
                   <p x-show="s.note" x-text="t(s.note)"></p>
                 </div>
@@ -939,7 +930,7 @@
       </div>
     </section>
 
-    <!-- ============================== DESTEK ============================== -->
+    <!-- ============================== DESTEKLER ============================== -->
     <section id="support" class="section">
       <div class="wrap">
         <div class="head">
@@ -949,38 +940,42 @@
           </div>
           <p class="lead" x-text="L('support.lead')"></p>
         </div>
+        <div class="card pending">
+          <span class="pill next"><span class="dot pulse" aria-hidden="true"></span><span x-text="L('support.status')"></span></span>
+          <h3 x-text="L('support.pendingTitle')"></h3>
+          <p x-text="t(data.support.note)"></p>
+        </div>
+      </div>
+    </section>
 
-        <div class="support">
-          <div class="rv">
-            <div class="card support-main" style="height: 100%">
-              <p x-text="t(data.support.status)"></p>
-              <p class="label" style="margin: 28px 0 0" x-text="L('support.contrib')"></p>
-              <ul>
-                <template x-for="(c, ci) in data.support.contributions" :key="ci"><li x-text="t(c)"></li></template>
-              </ul>
-            </div>
+    <!-- ============================== BELGELER ============================== -->
+    <section id="documents" class="section tint">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <span class="eyebrow"><b>10</b><i></i><span x-text="L('documents.eyebrow')"></span></span>
+            <h2 class="title" x-html="L('documents.title')"></h2>
           </div>
-          <div class="rv">
-            <div class="list">
-              <template x-for="d in data.downloads" :key="d.id">
-                <div class="doc">
-                  <div><b x-text="t(d.title)"></b><small x-text="t(d.desc)"></small></div>
-                  <a class="btn btn-ghost sm" x-show="d.href" :href="d.href || null" download x-text="L('common.download')"></a>
-                  <span class="pill" x-show="!d.href" x-text="L('common.soon')"></span>
-                </div>
-              </template>
+          <p class="lead" x-text="L('documents.lead')"></p>
+        </div>
+        <div class="list">
+          <template x-for="d in data.downloads" :key="d.id">
+            <div class="doc">
+              <div><b x-text="t(d.title)"></b><small x-text="t(d.desc)"></small></div>
+              <a class="btn btn-ghost sm" x-show="d.href" :href="d.href || null" download x-text="L('common.download')"></a>
+              <span class="pill" x-show="!d.href" x-text="L('common.soon')"></span>
             </div>
-          </div>
+          </template>
         </div>
       </div>
     </section>
 
     <!-- ============================== SSS ============================== -->
-    <section id="faq" class="section tint">
+    <section id="faq" class="section">
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>10</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
+            <span class="eyebrow"><b>11</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
             <h2 class="title" x-html="L('faq.title')"></h2>
           </div>
         </div>
@@ -1026,7 +1021,7 @@
         <div>
           <h4 x-text="L('footer.quick')"></h4>
           <div class="footer-links">
-            <template x-for="link in primaryNav.concat(secondaryNav)" :key="'f-' + link.id">
+            <template x-for="link in navItems" :key="'f-' + link.id">
               <a :href="'#' + link.id" x-text="L(link.key)"></a>
             </template>
           </div>
@@ -1043,6 +1038,10 @@
        MERKEZİ VERİ — Tüm içerik buradan gelir. Metinler { tr, en } biçimindedir.
        ===================================================================== -->
   <script>
+    // YAZIM KURALLARI (değiştirirken uyun)
+    //   TR: TDK. Başlıklar her kelimenin ilk harfi büyük ("ve, ile" küçük); gövde ve butonlar cümle düzeninde.
+    //   EN: Amerikan İngilizcesi (program, organized, labor), sıralamalarda Oxford virgülü ("A, B, and C"),
+    //       başlıklar Chicago başlık düzeninde; gövde ve butonlar cümle düzeninde; tarih "January 18–19, 2027".
     const symposiumData = {
       meta: {
         officialName: "Workshop on Environment, Clean Energy, and Economic Policy",
@@ -1054,18 +1053,18 @@
         titleC: " and Economic Policy",
         organizerLine: { tr: "YTÜ İİBF İktisat Bölümü", en: "Yildiz Technical University · Department of Economics" },
         tagline: {
-          tr: "Çevre, enerji ve iktisat alanlarında çalışan akademisyenleri, araştırmacıları ve lisansüstü öğrencileri; temiz enerji dönüşümünün ekonomik boyutlarını ve politika seçeneklerini tartışmak üzere bir araya getiriyoruz.",
-          en: "Bringing together academics, researchers and graduate students working on environment, energy and economics to discuss the economic dimensions of the clean energy transition and the policy options it requires."
+          tr: "Çalıştay; çevre, enerji ve iktisat alanlarında çalışan akademisyenleri, araştırmacıları ve lisansüstü öğrencileri, temiz enerji dönüşümünün ekonomik boyutlarını ve politika seçeneklerini tartışmak üzere bir araya getirmektedir.",
+          en: "The workshop brings together academics, researchers, and graduate students working on the environment, energy, and economics to discuss the economic dimensions of the clean energy transition and the policy options it requires."
         },
-        dateRange: { tr: "18–19 Ocak 2027", en: "18–19 January 2027" },
-        startLabel: { tr: "18 Ocak 2027 · 08:30", en: "18 January 2027 · 08:30" },
+        dateRange: { tr: "18–19 Ocak 2027", en: "January 18–19, 2027" },
+        startLabel: { tr: "18 Ocak 2027, 08.30", en: "January 18, 2027, 08:30" },
         city: { tr: "YTÜ Davutpaşa, İstanbul", en: "YTU Davutpaşa, Istanbul" },
         // Faz: öncesi = cfp, arası = live, sonrası = archive. Önizleme: ?phase=live | ?phase=archive
         startDate: "2027-01-18T08:30:00+03:00",
         endDate: "2027-01-19T15:15:00+03:00",
         phaseOverride: "",
         facts: [
-          { key: "date", label: { tr: "Tarih", en: "Dates" }, value: { tr: "18–19 Ocak 2027, Pazartesi–Salı", en: "18–19 January 2027, Monday–Tuesday" } },
+          { key: "date", label: { tr: "Tarih", en: "Dates" }, value: { tr: "18–19 Ocak 2027, Pazartesi–Salı", en: "January 18–19, 2027, Monday–Tuesday" } },
           { key: "venue", label: { tr: "Yer", en: "Venue" }, value: { tr: "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü", en: "Yildiz Technical University, Davutpaşa Campus" } },
           { key: "org", label: { tr: "Düzenleyen", en: "Organizer" }, value: { tr: "YTÜ İİBF İktisat Bölümü", en: "YTU Department of Economics" } }
         ]
@@ -1077,18 +1076,18 @@
         department: { tr: "İktisat Bölümü", en: "Department of Economics" }
       },
 
-      // TASLAK METİN — düzenleme kurulunca gözden geçirilmeli (TÜBİTAK 2223-B 4.1.7: konu, amaç, kapsam)
+      // TASLAK METİN — düzenleme kurulunca gözden geçirilmeli
       about: {
         subject: {
-          title: { tr: "Temiz enerji dönüşümünün iktisadi boyutları", en: "The economics of the clean energy transition" },
+          title: { tr: "Temiz Enerji Dönüşümünün İktisadi Boyutları", en: "The Economics of the Clean Energy Transition" },
           paragraphs: [
             {
-              tr: "İklim değişikliği ve enerji arz güvenliği, ekonomi politikasının gündeminde giderek daha merkezi bir yer tutmaktadır. Temiz enerjiye geçiş; büyüme, istihdam, dış ticaret, kamu maliyesi ve bölgesel kalkınma üzerinde kapsamlı ekonomik sonuçlar doğurmaktadır.",
-              en: "Climate change and energy security occupy an increasingly central place on the economic policy agenda. The transition to clean energy has wide-ranging consequences for growth, employment, trade, public finance and regional development."
+              tr: "İklim değişikliği ve enerji arz güvenliği, ekonomi politikası gündeminde giderek daha merkezî bir yer tutmaktadır. Temiz enerjiye geçiş; büyüme, istihdam, dış ticaret, kamu maliyesi ve bölgesel kalkınma üzerinde kapsamlı ekonomik sonuçlar doğurmaktadır.",
+              en: "Climate change and energy security occupy an increasingly central place on the economic policy agenda. The transition to clean energy has wide-ranging consequences for growth, employment, trade, public finance, and regional development."
             },
             {
-              tr: "Çalıştay, bu dönüşümü ampirik bulgular ve politika tasarımı ekseninde ele alarak akademi, kamu ve uygulayıcılar arasında bilgi paylaşımını güçlendirmeyi hedeflemektedir.",
-              en: "The workshop examines this transition through empirical evidence and policy design, strengthening knowledge exchange among academia, the public sector and practitioners."
+              tr: "Çalıştay, bu dönüşümü ampirik bulgular ve politika tasarımı ekseninde ele alarak akademi, kamu ve uygulayıcılar arasındaki bilgi paylaşımını güçlendirmeyi amaçlamaktadır.",
+              en: "The workshop examines this transition through empirical evidence and policy design, with the aim of strengthening knowledge exchange among academia, the public sector, and practitioners."
             }
           ]
         },
@@ -1096,130 +1095,135 @@
           {
             id: "purpose", label: { tr: "Amaç", en: "Purpose" },
             items: [
-              { tr: "Çevre ve enerji ekonomisi alanındaki güncel araştırmaları ve yöntemleri tartışmaya açmak.", en: "Open current research and methods in environmental and energy economics to discussion." },
-              { tr: "Temiz enerji dönüşümüne yönelik politika seçeneklerini ekonomik etkileriyle birlikte değerlendirmek.", en: "Assess policy options for the clean energy transition together with their economic impacts." },
-              { tr: "Farklı üniversitelerden araştırmacılar arasında iş birliği zemini oluşturmak.", en: "Build a basis for collaboration among researchers from different universities." },
-              { tr: "Lisansüstü öğrencileri ve genç araştırmacıları alanın güncel gündemiyle buluşturmak.", en: "Connect graduate students and early-career researchers with the field's current agenda." }
+              { tr: "Çevre ve enerji ekonomisi alanındaki güncel araştırmaları ve yöntemleri tartışmaya açmak.", en: "To discuss current research and methods in environmental and energy economics." },
+              { tr: "Temiz enerji dönüşümüne yönelik politika seçeneklerini ekonomik etkileriyle birlikte değerlendirmek.", en: "To assess policy options for the clean energy transition together with their economic impacts." },
+              { tr: "Farklı üniversitelerden araştırmacılar arasında iş birliği zemini oluşturmak.", en: "To build a basis for collaboration among researchers from different universities." },
+              { tr: "Lisansüstü öğrencileri ve genç araştırmacıları alanın güncel gündemiyle buluşturmak.", en: "To connect graduate students and early-career researchers with the current agenda of the field." }
             ]
           },
           {
             id: "scope", label: { tr: "Kapsam", en: "Scope" },
             items: [
-              { tr: "İki gün süren yüz yüze bilimsel çalıştay.", en: "A two-day, in-person scientific workshop." },
-              { tr: "İki ana konuşma, üç tematik oturum ve iki panel.", en: "Two keynote addresses, three thematic sessions and two panels." },
-              { tr: "Çevre ekonomisi, enerji piyasaları, karbon fiyatlaması, yeşil finans, enerji ve makroekonomi ile adil dönüşüm temaları.", en: "Environmental economics, energy markets, carbon pricing, green finance, energy and the macroeconomy, and just transition." },
-              { tr: "Tartışmaların derlendiği bir sonuç raporu ile kapanış.", en: "Concludes with an outcome report compiling the discussions." }
+              { tr: "İki gün sürecek, yüz yüze bir bilimsel çalıştay.", en: "A two-day, in-person scientific workshop." },
+              { tr: "İki ana konuşma, üç oturum ve iki panelden oluşan bir program.", en: "A program of two keynote addresses, three sessions, and two panels." },
+              { tr: "Çevre ekonomisi, enerji piyasaları, karbon fiyatlandırması, yeşil finans, enerji ve makroekonomi ile adil dönüşüm temaları.", en: "Themes covering environmental economics, energy markets, carbon pricing, green finance, energy and the macroeconomy, and the just transition." },
+              { tr: "Tartışmaların derleneceği bir sonuç raporu.", en: "An outcome report compiling the discussions." }
             ]
           },
           {
-            id: "audience", label: { tr: "Hedef kitle", en: "Audience" },
+            id: "audience", label: { tr: "Hedef Kitle", en: "Audience" },
             text: {
-              tr: "İktisat, enerji, çevre ve kamu politikası alanlarında çalışan akademisyenler, araştırmacılar ve lisansüstü öğrenciler ile konuyla ilgili kamu kurumu temsilcileri.",
-              en: "Academics, researchers and graduate students in economics, energy, environment and public policy, together with representatives of relevant public institutions."
+              tr: "İktisat, enerji, çevre ve kamu politikası alanlarında çalışan akademisyenler, araştırmacılar ve lisansüstü öğrenciler ile ilgili kamu kurumlarının temsilcileri.",
+              en: "Academics, researchers, and graduate students working in economics, energy, the environment, and public policy, as well as representatives of relevant public institutions."
             }
           },
           {
             id: "format", label: { tr: "Yöntem", en: "Format" },
             text: {
-              tr: "Her gün bir ana konuşmayla açılır; tematik oturumlar ve panellerle devam eder. Ayrıntılı akış Program bölümündedir.",
-              en: "Each day opens with a keynote address, followed by thematic sessions and panels. See the Programme section for the full schedule."
+              tr: "Her gün bir ana konuşmayla başlar; oturumlar ve panellerle devam eder. Ayrıntılı akış Program bölümünde yer almaktadır.",
+              en: "Each day opens with a keynote address, followed by sessions and panels. The full schedule is available in the Program section."
             }
           },
           {
             id: "outcomes", label: { tr: "Çıktılar", en: "Outcomes" },
             text: {
-              tr: "Tartışmaların ve politika önerilerinin derlendiği sonuç raporu bu sitede herkese açık olarak yayımlanacaktır.",
-              en: "An outcome report compiling the discussions and policy recommendations will be published openly on this website."
+              tr: "Tartışmaların ve politika önerilerinin derleneceği sonuç raporu bu sitede herkese açık olarak yayımlanacaktır.",
+              en: "An outcome report compiling the discussions and policy recommendations will be made publicly available on this website."
             }
           }
         ]
       },
 
-      // Ana temalar (TASLAK). featured: "accent" → yosun yeşili vurgulu kart
+      // Ana temalar (TASLAK). featured: "accent" → vurgulu kart
       tracks: [
         {
           id: "env-econ", featured: "accent", span: "b-7",
-          title: { tr: "Çevre ekonomisi ve iklim politikaları", en: "Environmental economics and climate policy" },
-          desc: { tr: "Çevresel dışsallıklar, iklim politikalarının ekonomik etkileri ve emisyon azaltım hedeflerine yönelik politika araçları.", en: "Environmental externalities, economic effects of climate policy and instruments for emission-reduction targets." },
+          title: { tr: "Çevre Ekonomisi ve İklim Politikaları", en: "Environmental Economics and Climate Policy" },
+          desc: { tr: "Çevresel dışsallıklar, iklim politikalarının ekonomik etkileri ve emisyon azaltım hedeflerine yönelik politika araçları.", en: "Environmental externalities, the economic effects of climate policies, and policy instruments for emission reduction targets." },
           keywords: { tr: ["Dışsallıklar", "İklim politikası", "Emisyon azaltımı"], en: ["Externalities", "Climate policy", "Emission reduction"] }
         },
         {
           id: "energy", span: "b-5",
-          title: { tr: "Temiz enerji dönüşümü ve enerji piyasaları", en: "Clean energy transition and energy markets" },
-          desc: { tr: "Yenilenebilir enerji yatırımları, elektrik piyasaları, enerji fiyatları ve arz güvenliği.", en: "Renewable investment, electricity markets, energy prices and security of supply." }
+          title: { tr: "Temiz Enerji Dönüşümü ve Enerji Piyasaları", en: "Clean Energy Transition and Energy Markets" },
+          desc: { tr: "Yenilenebilir enerji yatırımları, elektrik piyasaları, enerji fiyatları ve arz güvenliği.", en: "Renewable energy investment, electricity markets, energy prices, and security of supply." }
         },
         {
           id: "carbon", span: "b-4",
-          title: { tr: "Karbon fiyatlaması ve emisyon ticareti", en: "Carbon pricing and emissions trading" },
-          desc: { tr: "Karbon vergileri, emisyon ticaret sistemleri ve sınırda karbon düzenlemesinin dış ticarete etkileri.", en: "Carbon taxes, emissions trading and the trade effects of border carbon adjustment." }
+          title: { tr: "Karbon Fiyatlandırması ve Emisyon Ticareti", en: "Carbon Pricing and Emissions Trading" },
+          desc: { tr: "Karbon vergileri, emisyon ticaret sistemleri ve Sınırda Karbon Düzenleme Mekanizmasının (SKDM) dış ticarete etkileri.", en: "Carbon taxes, emissions trading systems, and the trade effects of the Carbon Border Adjustment Mechanism (CBAM)." }
         },
         {
           id: "finance", span: "b-4",
-          title: { tr: "Yeşil finans ve sürdürülebilir yatırım", en: "Green finance and sustainable investment" },
-          desc: { tr: "Yeşil tahviller, iklim riskinin finansal sisteme yansımaları ve dönüşümün finansmanı.", en: "Green bonds, climate risk in the financial system and financing the transition." }
+          title: { tr: "Yeşil Finans ve Sürdürülebilir Yatırım", en: "Green Finance and Sustainable Investment" },
+          desc: { tr: "Yeşil tahviller, iklim riskinin finansal sisteme yansımaları ve dönüşümün finansmanı.", en: "Green bonds, climate-related financial risks, and the financing of the transition." }
         },
         {
           id: "macro", span: "b-4",
-          title: { tr: "Enerji ve makroekonomi", en: "Energy and the macroeconomy" },
-          desc: { tr: "Enerji şoklarının enflasyon, büyüme ve cari denge üzerindeki etkileri.", en: "Effects of energy shocks on inflation, growth and the current account." }
+          title: { tr: "Enerji ve Makroekonomi", en: "Energy and the Macroeconomy" },
+          desc: { tr: "Enerji şoklarının enflasyon, büyüme ve cari denge üzerindeki etkileri.", en: "The effects of energy shocks on inflation, growth, and the current account balance." }
         },
         {
           id: "just", span: "b-12",
-          title: { tr: "Adil dönüşüm, istihdam ve bölgesel kalkınma", en: "Just transition, employment and regional development" },
-          desc: { tr: "Dönüşümün işgücü piyasası, gelir dağılımı ve bölgeler üzerindeki etkileri; kapsayıcı politika tasarımı ve ampirik değerlendirme yöntemleri.", en: "Labour-market, distributional and regional effects of the transition; inclusive policy design and empirical evaluation methods." },
-          keywords: { tr: ["İstihdam", "Gelir dağılımı", "Bölgesel etkiler", "Ampirik yöntemler"], en: ["Employment", "Distribution", "Regional effects", "Empirical methods"] }
+          title: { tr: "Adil Dönüşüm, İstihdam ve Bölgesel Kalkınma", en: "Just Transition, Employment, and Regional Development" },
+          desc: { tr: "Dönüşümün işgücü piyasası, gelir dağılımı ve bölgeler üzerindeki etkileri; kapsayıcı politika tasarımı ve ampirik değerlendirme yöntemleri.", en: "The effects of the transition on labor markets, income distribution, and regions; inclusive policy design; and empirical evaluation methods." },
+          keywords: { tr: ["İstihdam", "Gelir dağılımı", "Bölgesel etkiler", "Ampirik yöntemler"], en: ["Employment", "Income distribution", "Regional effects", "Empirical methods"] }
         }
       ],
 
       // date boşsa "dateText" gösterilir. Tarihli bir madde geçince öncekiler de tamamlanmış sayılır.
       importantDates: [
-        { key: "site", date: "2026-10-23T12:00:00+03:00", title: { tr: "Web sitesinin yayına alınması", en: "Website launched" }, desc: { tr: "Konu, amaç, kapsam, tarih ve yer bilgileri yayımlandı.", en: "Subject, purpose, scope, dates and venue published." } },
-        { key: "program", date: "2026-11-28T18:00:00+03:00", title: { tr: "Programın ilanı", en: "Programme announced" }, desc: { tr: "İki günlük oturum programı yayımlandı.", en: "The two-day session programme was published." } },
-        { key: "committees", date: "", dateText: { tr: "Duyurulacak", en: "To be announced" }, title: { tr: "Bilim kurulunun ilanı", en: "Scientific committee announced" }, desc: { tr: "Bilim kurulu üyelerinin yayımlanması.", en: "Publication of scientific committee members." } },
-        { key: "event", date: "2027-01-18T08:30:00+03:00", title: { tr: "Çalıştay", en: "Workshop" }, desc: { tr: "18–19 Ocak 2027 · Prof. Dr. A. Murat Demircioğlu Konferans Salonu, YTÜ Davutpaşa Kampüsü.", en: "18–19 January 2027 · Prof. Dr. A. Murat Demircioğlu Conference Hall, YTU Davutpaşa Campus." } },
-        { key: "report", date: "", dateText: { tr: "Çalıştay sonrası", en: "After the workshop" }, title: { tr: "Sonuç raporunun yayımlanması", en: "Outcome report published" }, desc: { tr: "Çalıştay çıktılarının bu sitede herkese açık paylaşılması.", en: "Workshop outcomes shared openly on this website." } }
+        { key: "site", date: "2026-10-23T12:00:00+03:00", title: { tr: "Web Sitesinin Yayına Alınması", en: "Website Launch" }, desc: { tr: "Konu, amaç, kapsam, tarih ve yer bilgileri yayımlandı.", en: "The subject, purpose, scope, dates, and venue were published." } },
+        { key: "program", date: "2026-11-28T18:00:00+03:00", title: { tr: "Programın İlanı", en: "Program Announcement" }, desc: { tr: "İki günlük çalıştay programı yayımlandı.", en: "The two-day workshop program was published." } },
+        { key: "event", date: "2027-01-18T08:30:00+03:00", title: { tr: "Çalıştay", en: "Workshop" }, desc: { tr: "18–19 Ocak 2027, Prof. Dr. A. Murat Demircioğlu Konferans Salonu, YTÜ Davutpaşa Kampüsü.", en: "January 18–19, 2027, Prof. Dr. A. Murat Demircioğlu Conference Hall, YTU Davutpaşa Campus." } },
+        { key: "report", date: "", dateText: { tr: "Çalıştay sonrası", en: "After the workshop" }, title: { tr: "Sonuç Raporunun Yayımlanması", en: "Publication of the Outcome Report" }, desc: { tr: "Çalıştay çıktıları bu sitede herkese açık olarak paylaşılacaktır.", en: "The workshop outcomes will be made publicly available on this website." } }
       ],
 
-      // Üye: { title: "Prof. Dr.", name: "Ad Soyad", role: { tr: "Başkan", en: "Chair" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
-      // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI üniversiteden olmalı.
+      // Üye: { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Ad Soyad", role: { tr: "...", en: "..." }, affiliation: { tr: "...", en: "..." } }
+      // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI kurumdan olmalı.
       committees: {
         organizing: [
-          { title: "Prof. Dr.", name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { title: "Arş. Gör.", name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { title: "", name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
-        ],
-        scientific: []
+          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
+        ]
       },
 
-      // Boşsa 4 "Belirlenecek" kartı gösterilir. { name, affiliation: { tr, en } } — özgeçmiş yerine yalnız unvan/kurum (hocanın isteği)
-      speakers: [],
+      // Konuşmacılar: boş slotlarda "Belirlenecek" gösterilir. Kayıt: { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Ad Soyad", affiliation: { tr, en } }
+      // Slot sayıları: speakerGroups (ana konuşmacı 4, panelist 6, davetli 9).
+      speakers: {
+        keynote: [],
+        panelists: [],
+        invited: []
+      },
 
       // Program (Ahmet Hoca, 28.11.2026). Tüm oturumlar: Prof. Dr. A. Murat Demircioğlu Konferans Salonu (İİBF).
+      // n: etikette gösterilen sıra numarası ("Oturum 1", "Panel 2")
       program: [
         {
           date: "2027-01-18",
           sessions: [
             { start: "08:30", end: "08:45", type: "registration", title: { tr: "Kayıt", en: "Registration" } },
-            { start: "08:45", end: "09:00", type: "ceremony", title: { tr: "Açılış konuşması", en: "Opening address" } },
-            { start: "09:00", end: "10:00", type: "keynote", title: { tr: "Küresel çevre politikaları ve COP31 sonrası gündem", en: "Global environmental policy and the post-COP31 agenda" } },
-            { start: "10:00", end: "10:45", type: "break", title: { tr: "Kahve molası", en: "Coffee break" } },
-            { start: "10:45", end: "12:05", type: "session", title: { tr: "İklim değişikliği, çevre ekonomisi ve uyum politikaları", en: "Climate change, environmental economics and adaptation policy" } },
-            { start: "12:05", end: "13:30", type: "break", title: { tr: "Öğle yemeği", en: "Lunch" } },
-            { start: "13:30", end: "14:50", type: "session", title: { tr: "Enerji dönüşümü ve doğal kaynakların yönetimi", en: "Energy transition and natural resource management" } },
-            { start: "14:50", end: "15:20", type: "break", title: { tr: "Kahve molası", en: "Coffee break" } },
-            { start: "15:20", end: "16:20", type: "panel", title: { tr: "COP31 sonrası Türkiye'nin iklim politikası ve dönüşüm gündemi", en: "Türkiye's climate policy and transition agenda after COP31" } }
+            { start: "08:45", end: "09:00", type: "ceremony", title: { tr: "Açılış Konuşması", en: "Opening Remarks" } },
+            { start: "09:00", end: "10:00", type: "keynote", n: 1, title: { tr: "Küresel Çevre Politikaları ve COP31 Sonrası Gündem", en: "Global Environmental Policies and the Post-COP31 Agenda" } },
+            { start: "10:00", end: "10:45", type: "break", title: { tr: "Kahve Molası", en: "Coffee Break" } },
+            { start: "10:45", end: "12:05", type: "session", n: 1, title: { tr: "İklim Değişikliği, Çevre Ekonomisi ve Uyum Politikaları", en: "Climate Change, Environmental Economics, and Adaptation Policies" } },
+            { start: "12:05", end: "13:30", type: "break", title: { tr: "Öğle Yemeği", en: "Lunch" } },
+            { start: "13:30", end: "14:50", type: "session", n: 2, title: { tr: "Enerji Dönüşümü ve Doğal Kaynakların Yönetimi", en: "Energy Transition and Natural Resource Management" } },
+            { start: "14:50", end: "15:20", type: "break", title: { tr: "Kahve Molası", en: "Coffee Break" } },
+            { start: "15:20", end: "16:20", type: "panel", n: 1, title: { tr: "COP31 Sonrası Türkiye'nin İklim Politikası ve Dönüşüm Gündemi", en: "Türkiye's Climate Policy and Transition Agenda after COP31" } }
           ]
         },
         {
           date: "2027-01-19",
           sessions: [
             { start: "08:45", end: "09:15", type: "registration", title: { tr: "Kayıt", en: "Registration" } },
-            { start: "09:15", end: "10:15", type: "keynote", title: { tr: "Avrupa iklim politikaları, karbon fiyatlandırması ve CBAM", en: "European climate policy, carbon pricing and CBAM" } },
-            { start: "10:15", end: "10:40", type: "break", title: { tr: "Kahve molası", en: "Coffee break" } },
-            { start: "10:40", end: "12:00", type: "session", title: { tr: "Türkiye–AB iklim politikaları, karbon fiyatlandırması ve uluslararası ticaret", en: "Türkiye–EU climate policy, carbon pricing and international trade" } },
-            { start: "12:00", end: "14:00", type: "break", title: { tr: "Öğle yemeği", en: "Lunch" } },
-            { start: "14:00", end: "15:00", type: "panel", title: { tr: "Türkiye'de yeşil dönüşümün finansmanı ve yatırım ihtiyaçları", en: "Financing Türkiye's green transition and investment needs" } },
-            { start: "15:00", end: "15:15", type: "ceremony", title: { tr: "Kapanış konuşması", en: "Closing address" } }
+            { start: "09:15", end: "10:15", type: "keynote", n: 2, title: { tr: "Avrupa İklim Politikaları, Karbon Fiyatlandırması ve SKDM", en: "European Climate Policies, Carbon Pricing, and CBAM" } },
+            { start: "10:15", end: "10:40", type: "break", title: { tr: "Kahve Molası", en: "Coffee Break" } },
+            { start: "10:40", end: "12:00", type: "session", n: 3, title: { tr: "Türkiye–AB İklim Politikaları, Karbon Fiyatlandırması ve Uluslararası Ticaret", en: "Türkiye–EU Climate Policies, Carbon Pricing, and International Trade" } },
+            { start: "12:00", end: "14:00", type: "break", title: { tr: "Öğle Yemeği", en: "Lunch" } },
+            { start: "14:00", end: "15:00", type: "panel", n: 2, title: { tr: "Türkiye'de Yeşil Dönüşümün Finansmanı ve Yatırım İhtiyaçları", en: "Financing Türkiye's Green Transition and Investment Needs" } },
+            { start: "15:00", end: "15:15", type: "ceremony", title: { tr: "Kapanış Konuşması", en: "Closing Remarks" } }
           ]
         }
       ],
@@ -1228,68 +1232,62 @@
       news: [
         {
           date: "2026-11-28",
-          title: { tr: "Program açıklandı", en: "Programme announced" },
+          title: { tr: "Program Açıklandı", en: "Program Announced" },
           text: {
             tr: "İki günlük çalıştay programı yayımlandı. Tüm oturumlar YTÜ İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda gerçekleştirilecektir.",
-            en: "The two-day workshop programme has been published. All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the YTU Faculty of Economics and Administrative Sciences building."
+            en: "The two-day workshop program has been published. All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the YTU Faculty of Economics and Administrative Sciences building."
           }
         },
         {
           date: "2026-10-23",
-          title: { tr: "Çalıştay web sitesi yayında", en: "Workshop website is live" },
+          title: { tr: "Çalıştay Web Sitesi Yayında", en: "Workshop Website Launched" },
           text: {
-            tr: "Workshop on Environment, Clean Energy, and Economic Policy, 18–19 Ocak 2027 tarihlerinde Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde YTÜ İİBF İktisat Bölümü tarafından düzenlenecektir. Güncel bilgiler bu sayfadan duyurulacaktır.",
-            en: "The Workshop on Environment, Clean Energy, and Economic Policy will be held on 18–19 January 2027 at Yildiz Technical University's Davutpaşa Campus, organised by the YTU Department of Economics. Updates will be announced here."
+            tr: "Workshop on Environment, Clean Energy, and Economic Policy, 18–19 Ocak 2027 tarihlerinde YTÜ İİBF İktisat Bölümü tarafından Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde düzenlenecektir. Güncel bilgiler bu sayfada duyurulacaktır.",
+            en: "The Workshop on Environment, Clean Energy, and Economic Policy will be held on January 18–19, 2027, at Yildiz Technical University's Davutpaşa Campus. It is organized by the YTU Department of Economics. Updates will be announced on this page."
           }
         }
       ],
 
       venue: {
         name: { tr: "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü", en: "Yildiz Technical University, Davutpaşa Campus" },
-        short: { tr: "YTÜ Davutpaşa Kampüsü, Esenler / İstanbul", en: "YTU Davutpaşa Campus, Esenler / Istanbul" },
-        address: { tr: "Çifte Havuzlar Mah., Davutpaşa Kampüsü, 34220 Esenler / İstanbul", en: "Çifte Havuzlar Mah., Davutpaşa Campus, 34220 Esenler / Istanbul, Türkiye" },
+        short: { tr: "YTÜ Davutpaşa Kampüsü, Esenler/İstanbul", en: "YTU Davutpaşa Campus, Esenler, Istanbul" },
+        address: { tr: "Çifte Havuzlar Mah., Davutpaşa Kampüsü, 34220 Esenler/İstanbul", en: "Çifte Havuzlar Mah., Davutpaşa Campus, 34220 Esenler, Istanbul, Türkiye" },
         hall: { tr: "Prof. Dr. A. Murat Demircioğlu Konferans Salonu", en: "Prof. Dr. A. Murat Demircioğlu Conference Hall" },
         hallNote: { tr: "İktisadi ve İdari Bilimler Fakültesi (İİBF) binası", en: "Faculty of Economics and Administrative Sciences (FEAS) building" },
         mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=28.8836%2C41.0186%2C28.9046%2C41.0316&layer=mapnik&marker=41.025615%2C28.89368",
         mapLink: "https://www.openstreetmap.org/?mlat=41.025615&mlon=28.89368#map=16/41.025615/28.89368",
         transport: [
-          { key: "m1a", title: { tr: "Metro · M1A", en: "Metro · M1A" }, desc: { tr: "Yenikapı–Atatürk Havalimanı hattında Davutpaşa–YTÜ istasyonu; kampüse yürüme mesafesinde.", en: "Davutpaşa–YTÜ station on the Yenikapı–Atatürk Airport line, within walking distance of campus." } },
-          { key: "marmaray", title: { tr: "Marmaray · Yenikapı aktarması", en: "Marmaray · via Yenikapı" }, desc: { tr: "Marmaray veya M2 ile Yenikapı'ya gelip M1A hattına aktarma yapın.", en: "Take Marmaray or M2 to Yenikapı and transfer to M1A." } },
-          { key: "bus", title: { tr: "Otogar ve metrobüs", en: "Bus terminal and Metrobus" }, desc: { tr: "Esenler Otogarı'ndan M1A ile bir durak; metrobüs kullananlar Cevizlibağ'da M1A'ya aktarma yapabilir.", en: "One stop on M1A from Esenler Bus Terminal; Metrobus users can transfer at Cevizlibağ." } }
+          { key: "m1a", title: { tr: "Metro (M1A)", en: "Metro (M1A)" }, desc: { tr: "M1A Yenikapı–Atatürk Havalimanı hattındaki Davutpaşa–YTÜ istasyonu kampüse yürüme mesafesindedir.", en: "Davutpaşa–YTÜ station on the M1A Yenikapı–Atatürk Airport line is within walking distance of the campus." } },
+          { key: "marmaray", title: { tr: "Marmaray ve Yenikapı Aktarması", en: "Marmaray via Yenikapı" }, desc: { tr: "Marmaray veya M2 hattıyla Yenikapı'ya ulaşıp M1A hattına aktarma yapabilirsiniz.", en: "Take Marmaray or the M2 line to Yenikapı and transfer to the M1A line." } },
+          { key: "bus", title: { tr: "Otogar ve Metrobüs", en: "Bus Terminal and Metrobus" }, desc: { tr: "Esenler Otogarı, M1A hattında kampüse bir durak uzaklıktadır. Metrobüs kullananlar Cevizlibağ durağında M1A hattına aktarma yapabilir.", en: "Esenler Bus Terminal is one stop from the campus on the M1A line. Metrobus passengers can transfer to the M1A line at Cevizlibağ." } }
         ]
       },
 
-      // TÜBİTAK: destek kararı gelince "status" metnini güncelleyin ve logoyu kurumsal standartlara uygun ekleyin (çağrı md. 8.5).
+      // Destekler: içerik hazırlanıyor. TÜBİTAK desteği kesinleşirse logo kurumsal standarda uygun eklenmeli (2223-B çağrı md. 8.5).
       support: {
-        status: {
-          tr: "Bu çalıştayın düzenlenmesi için TÜBİTAK 2223-B Yurt İçi Bilimsel Etkinlik Düzenleme Desteği Programı'na başvurulmuştur. Destek sağlanması hâlinde tüm duyuru ve yayınlarda TÜBİTAK desteği belirtilecektir.",
-          en: "An application has been submitted to TÜBİTAK's 2223-B Domestic Scientific Event Organisation Support Programme for this workshop. If support is granted, it will be acknowledged in all announcements and publications."
-        },
-        contributions: [
-          { tr: "Davetli konuşmacıların ulaşım ve konaklama giderlerinin karşılanması", en: "Covering travel and accommodation of invited speakers" },
-          { tr: "Program kitapçığı, broşür ve afiş gibi basılı materyallerin hazırlanması", en: "Producing printed materials such as the programme booklet, brochure and poster" },
-          { tr: "Sonuç raporunun hazırlanması ve yaygınlaştırılması", en: "Preparing and disseminating the outcome report" },
-          { tr: "Lisansüstü öğrencilerin ve genç araştırmacıların katılımının kolaylaştırılması", en: "Facilitating participation of graduate students and early-career researchers" }
-        ]
+        note: {
+          tr: "Çalıştaya destek veren kurum ve kuruluşlara ilişkin bilgiler hazırlanmaktadır. Bu bölüm kısa süre içinde güncellenecektir.",
+          en: "Information on the institutions and organizations supporting the workshop is being prepared. This section will be updated shortly."
+        }
       },
 
-      // href boşsa "Yakında" gösterilir. Dosyaları assets/docs/ altına koyup yolu yazın.
+      // Belgeler: href boşsa "Yakında" gösterilir. Dosyaları assets/docs/ altına koyup yolu yazın.
       downloads: [
-        { id: "brochure", href: "", title: { tr: "Çalıştay broşürü", en: "Workshop brochure" }, desc: { tr: "Tanıtım broşürü · PDF", en: "Promotional brochure · PDF" } },
-        { id: "program", href: "", title: { tr: "Program kitapçığı", en: "Programme booklet" }, desc: { tr: "Ayrıntılı program · PDF", en: "Detailed programme · PDF" } }
+        { id: "brochure", href: "", title: { tr: "Çalıştay Broşürü", en: "Workshop Brochure" }, desc: { tr: "Tanıtım broşürü (PDF)", en: "Promotional brochure (PDF)" } },
+        { id: "program", href: "", title: { tr: "Program Kitapçığı", en: "Program Booklet" }, desc: { tr: "Ayrıntılı program (PDF)", en: "Detailed program (PDF)" } }
       ],
 
       faq: [
-        { q: { tr: "Çalıştay kimlere yönelik?", en: "Who is the workshop for?" }, a: { tr: "Çalıştay; iktisat, enerji, çevre ve kamu politikası alanlarında çalışan akademisyenlere, araştırmacılara ve lisansüstü öğrencilere yöneliktir.", en: "The workshop is aimed at academics, researchers and graduate students in economics, energy, environment and public policy." } },
-        { q: { tr: "Çalıştay nerede yapılacak?", en: "Where will the workshop take place?" }, a: { tr: "Tüm oturumlar Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde, İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.", en: "All sessions will be held in the Prof. Dr. A. Murat Demircioğlu Conference Hall, Faculty of Economics and Administrative Sciences building, Yildiz Technical University Davutpaşa Campus." } },
-        { q: { tr: "Çalıştay hangi dilde yapılacak?", en: "What is the working language?" }, a: { tr: "Oturum dilleri daha sonra duyurulacaktır.", en: "Session languages will be announced later." } },
-        { q: { tr: "Çalıştay sonunda bir yayın olacak mı?", en: "Will there be a publication?" }, a: { tr: "Tartışmaların ve önerilerin derlendiği sonuç raporu bu sitede herkese açık olarak yayımlanacaktır.", en: "An outcome report compiling the discussions and recommendations will be published openly on this website." } }
+        { q: { tr: "Çalıştay kimlere yöneliktir?", en: "Who is the workshop intended for?" }, a: { tr: "Çalıştay; iktisat, enerji, çevre ve kamu politikası alanlarında çalışan akademisyenlere, araştırmacılara ve lisansüstü öğrencilere yöneliktir.", en: "The workshop is intended for academics, researchers, and graduate students working in economics, energy, the environment, and public policy." } },
+        { q: { tr: "Çalıştay nerede yapılacaktır?", en: "Where will the workshop take place?" }, a: { tr: "Tüm oturumlar Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde, İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.", en: "All sessions will be held in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the Faculty of Economics and Administrative Sciences building at Yildiz Technical University's Davutpaşa Campus." } },
+        { q: { tr: "Çalıştay hangi dilde yapılacaktır?", en: "What will the working language be?" }, a: { tr: "Oturum dilleri daha sonra duyurulacaktır.", en: "The session languages will be announced at a later date." } },
+        { q: { tr: "Çalıştay sonunda bir yayın olacak mı?", en: "Will there be a publication after the workshop?" }, a: { tr: "Tartışmaların ve önerilerin derleneceği sonuç raporu bu sitede herkese açık olarak yayımlanacaktır.", en: "An outcome report compiling the discussions and recommendations will be made publicly available on this website." } }
       ],
 
       // Çalıştay sonrası — rapor PDF'i hazır olunca "report" yolunu girin
       archive: {
         report: "",
-        thanks: { tr: "Çalıştaya katkı sunan tüm konuşmacı ve katılımcılara teşekkür ederiz. Sonuç raporu bu sayfada yayımlanacaktır.", en: "Thank you to all speakers and participants. The outcome report will be published on this page." }
+        thanks: { tr: "Çalıştaya katkı sunan tüm konuşmacılara ve katılımcılara teşekkür ederiz. Sonuç raporu bu sayfada yayımlanacaktır.", en: "We thank all speakers and participants for their contributions. The outcome report will be published on this page." }
       },
 
       contact: { email: "" } // E-posta yönlendirmesi kurulunca "info@wecep.net" girin
@@ -1312,92 +1310,88 @@
     // ---------------------------------------------------------------------
     const uiText = {
       tr: {
-        'a11y.close': 'Kapat', 'a11y.menu': 'Menü', 'a11y.theme': 'Açık / koyu tema',
+        'a11y.close': 'Kapat', 'a11y.menu': 'Menü', 'a11y.theme': 'Açık veya koyu tema',
         'common.download': 'İndir', 'common.soon': 'Yakında',
-        'nav.about': 'Hakkında', 'nav.themes': 'Temalar', 'nav.dates': 'Takvim', 'nav.committees': 'Kurullar',
+        'nav.about': 'Hakkında', 'nav.themes': 'Temalar', 'nav.dates': 'Takvim', 'nav.committees': 'Düzenleme Kurulu',
         'nav.program': 'Program', 'nav.venue': 'Mekân', 'nav.speakers': 'Konuşmacılar', 'nav.news': 'Duyurular',
-        'nav.support': 'Destek', 'nav.faq': 'SSS',
+        'nav.support': 'Destekler', 'nav.documents': 'Belgeler', 'nav.faq': 'SSS',
         'cta.program': 'Programı incele', 'cta.about': 'Çalıştay hakkında',
         'countdown.label': 'Çalıştaya kalan süre',
         'cd.days': 'gün', 'cd.hours': 'saat', 'cd.minutes': 'dakika', 'cd.seconds': 'saniye',
-        'live.badge': 'Şu an devam ediyor', 'live.dayProgram': 'Gün {n} programı',
-        'live.now': 'Şu an', 'live.next': 'Sıradaki', 'live.nothingNow': 'Şu anda devam eden bir oturum yok.',
+        'live.badge': 'Devam ediyor', 'live.dayProgram': '{n}. gün programı',
+        'live.now': 'Şu anda', 'live.next': 'Sıradaki', 'live.nothingNow': 'Şu anda devam eden bir oturum bulunmamaktadır.',
         'archive.report': 'Sonuç raporunu indir', 'archive.title': 'Çalıştay tamamlandı',
         'archive.text': 'Sonuç raporu ve çalıştay çıktıları bu sayfada yayımlanacaktır.',
-        'about.eyebrow': 'Konu, amaç ve kapsam', 'about.title': 'Dönüşümün <em>iktisadını</em> birlikte düşünmek',
-        'about.lead': 'İki gün boyunca temiz enerji dönüşümünün ekonomik sonuçlarını bilimsel bir zeminde tartışacağız.',
+        'about.eyebrow': 'Konu, amaç ve kapsam', 'about.title': 'Çalıştay <em>Hakkında</em>',
+        'about.lead': 'Çalıştay, iki gün boyunca temiz enerji dönüşümünün ekonomik sonuçlarını bilimsel bir çerçevede ele alacaktır.',
         'about.subject': 'Konu',
-        'themes.eyebrow': 'Ana temalar', 'themes.title': 'Tartışmaya açılacak <em>başlıklar</em>',
-        'themes.lead': 'Oturumlar bu altı tema etrafında kurgulanacaktır.',
-        'dates.eyebrow': 'Takvim', 'dates.title': 'Önemli <em>tarihler</em>',
+        'themes.eyebrow': 'Ana temalar', 'themes.title': 'Çalıştayın <em>Temaları</em>',
+        'themes.lead': 'Oturumlar aşağıdaki altı tema çerçevesinde düzenlenmektedir.',
+        'dates.eyebrow': 'Takvim', 'dates.title': 'Önemli <em>Tarihler</em>',
         'dates.lead': 'Kesinleşen tarihler bu takvimde ve Duyurular bölümünde ilan edilecektir.',
         'status.done': 'Tamamlandı', 'status.active': 'Sıradaki', 'status.upcoming': 'Planlanan',
-        'committees.eyebrow': 'Kurullar', 'committees.title': 'Düzenleme ve <em>bilim</em> kurulu',
-        'committees.lead': 'Çalıştay, farklı üniversitelerden bilim insanlarının yer aldığı kurullar tarafından yürütülmektedir.',
-        'committees.organizing': 'Düzenleme kurulu', 'committees.scientific': 'Bilim kurulu',
-        'committees.search': 'İsim veya kurum ara', 'committees.empty': 'Aramanızla eşleşen üye bulunamadı.',
-        'committees.tbaTitle': 'Kurul üyeleri yakında ilan edilecek',
-        'committees.tbaText': 'Üye listesi kesinleştiğinde bu bölümde yayımlanacaktır.',
-        'speakers.eyebrow': 'Davetli konuşmacılar', 'speakers.title': 'Davetli <em>konuşmacılar</em>',
-        'speakers.lead': 'Çalıştayın ana konuşmalarını yapacak davetli konuşmacılar.',
-        'speakers.tba': 'Belirlenecek', 'speakers.tbaNote': 'Daha sonra açıklanacak',
-        'program.eyebrow': 'Program', 'program.title': 'İki günlük <em>akış</em>',
+        'committees.eyebrow': 'Kurul', 'committees.title': 'Düzenleme <em>Kurulu</em>',
+        'committees.lead': 'Çalıştayın düzenlenmesinden sorumlu kurul üyeleri.',
+        'speakers.eyebrow': 'Konuşmacılar', 'speakers.title': 'Çalıştayın <em>Konuşmacıları</em>',
+        'speakers.lead': 'Ana konuşmacılar, panelistler ve davetli konuşmacılar kesinleştikçe bu bölümde ilan edilecektir.',
+        'speakers.keynote': 'Ana Konuşmacılar', 'speakers.panelists': 'Panelistler', 'speakers.invited': 'Davetli Konuşmacılar',
+        'speakers.tba': 'Belirlenecek', 'speakers.tbaNote': 'Daha sonra açıklanacaktır',
+        'program.eyebrow': 'Program', 'program.title': 'Çalıştay <em>Programı</em>',
         'program.lead': "Tüm oturumlar YTÜ Davutpaşa Kampüsü İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.",
-        'program.day': 'Gün', 'program.note': 'Programdaki değişiklikler Duyurular bölümünde paylaşılacaktır.',
-        'type.keynote': 'Ana konuşma', 'type.session': 'Oturum', 'type.panel': 'Panel', 'type.break': 'Ara',
-        'type.ceremony': 'Açılış / kapanış', 'type.registration': 'Kayıt', 'type.workshop': 'Grup çalışması',
-        'news.eyebrow': 'Duyurular', 'news.title': 'Güncel <em>duyurular</em>', 'news.lead': 'Çalıştayla ilgili tüm duyurular bu bölümde yayımlanır.',
+        'program.day': 'Gün', 'program.note': 'Programda yapılacak değişiklikler Duyurular bölümünde paylaşılacaktır.',
+        'type.keynote': 'Ana Konuşma', 'type.session': 'Oturum', 'type.panel': 'Panel',
+        'news.eyebrow': 'Duyurular', 'news.title': 'Güncel <em>Duyurular</em>', 'news.lead': 'Çalıştayla ilgili tüm duyurular bu bölümde yayımlanmaktadır.',
         'venue.eyebrow': 'Mekân ve ulaşım', 'venue.title': 'Davutpaşa <em>Kampüsü</em>', 'venue.directions': 'Yol tarifi al',
-        'support.eyebrow': 'Destek', 'support.title': 'Destek ve <em>belgeler</em>',
-        'support.lead': 'Çalıştayın desteklenmesine ilişkin bilgiler ve indirilebilir belgeler.',
-        'support.contrib': 'Talep edilen desteğin çalıştaya katkısı',
-        'faq.eyebrow': 'Sıkça sorulanlar', 'faq.title': 'Merak <em>edilenler</em>',
+        'support.eyebrow': 'Destekler', 'support.title': 'Çalıştay <em>Destekleri</em>',
+        'support.lead': 'Çalıştaya destek veren kurum ve kuruluşlar bu bölümde yer alacaktır.',
+        'support.status': 'İçerik hazırlanıyor', 'support.pendingTitle': 'Destek bilgileri yakında yayımlanacaktır',
+        'documents.eyebrow': 'Belgeler', 'documents.title': 'Çalıştay <em>Belgeleri</em>',
+        'documents.lead': 'Broşür ve program kitapçığı hazırlandığında bu bölümden indirilebilecektir.',
+        'faq.eyebrow': 'Sıkça sorulan sorular', 'faq.title': 'Sıkça Sorulan <em>Sorular</em>',
         'footer.organizer': 'Düzenleyen', 'footer.event': 'Çalıştay', 'footer.quick': 'Bölümler',
-        'footer.contactSoon': 'İletişim adresi yakında eklenecek', 'footer.top': 'Başa dön'
+        'footer.contactSoon': 'İletişim adresi yakında eklenecektir.', 'footer.top': 'Başa dön'
       },
       en: {
-        'a11y.close': 'Close', 'a11y.menu': 'Menu', 'a11y.theme': 'Light / dark theme',
-        'common.download': 'Download', 'common.soon': 'Soon',
-        'nav.about': 'About', 'nav.themes': 'Themes', 'nav.dates': 'Timeline', 'nav.committees': 'Committees',
-        'nav.program': 'Programme', 'nav.venue': 'Venue', 'nav.speakers': 'Speakers', 'nav.news': 'News',
-        'nav.support': 'Support', 'nav.faq': 'FAQ',
-        'cta.program': 'View programme', 'cta.about': 'About the workshop',
-        'countdown.label': 'Time until the workshop',
+        'a11y.close': 'Close', 'a11y.menu': 'Menu', 'a11y.theme': 'Light or dark theme',
+        'common.download': 'Download', 'common.soon': 'Coming soon',
+        'nav.about': 'About', 'nav.themes': 'Themes', 'nav.dates': 'Timeline', 'nav.committees': 'Organizing Committee',
+        'nav.program': 'Program', 'nav.venue': 'Venue', 'nav.speakers': 'Speakers', 'nav.news': 'News',
+        'nav.support': 'Support', 'nav.documents': 'Documents', 'nav.faq': 'FAQ',
+        'cta.program': 'View program', 'cta.about': 'About the workshop',
+        'countdown.label': 'Time remaining until the workshop',
         'cd.days': 'days', 'cd.hours': 'hours', 'cd.minutes': 'minutes', 'cd.seconds': 'seconds',
-        'live.badge': 'Happening now', 'live.dayProgram': 'Day {n} programme',
-        'live.now': 'Now', 'live.next': 'Up next', 'live.nothingNow': 'No session is running right now.',
+        'live.badge': 'In progress', 'live.dayProgram': 'Day {n} program',
+        'live.now': 'Now', 'live.next': 'Up next', 'live.nothingNow': 'No session is currently in progress.',
         'archive.report': 'Download the outcome report', 'archive.title': 'The workshop has concluded',
-        'archive.text': 'The outcome report and workshop outputs will be published on this page.',
-        'about.eyebrow': 'Subject, purpose and scope', 'about.title': 'Thinking through the <em>economics</em> of transition',
-        'about.lead': 'Over two days we will discuss the economic consequences of the clean energy transition on a scientific footing.',
+        'archive.text': 'The outcome report and the workshop outputs will be published on this page.',
+        'about.eyebrow': 'Subject, purpose, and scope', 'about.title': 'About the <em>Workshop</em>',
+        'about.lead': 'Over two days, the workshop will examine the economic consequences of the clean energy transition within a scientific framework.',
         'about.subject': 'Subject',
-        'themes.eyebrow': 'Main themes', 'themes.title': 'Topics on the <em>table</em>',
-        'themes.lead': 'Sessions will be built around these six themes.',
-        'dates.eyebrow': 'Timeline', 'dates.title': 'Key <em>dates</em>',
-        'dates.lead': 'Confirmed dates will be posted here and under News.',
+        'themes.eyebrow': 'Main themes', 'themes.title': 'Workshop <em>Themes</em>',
+        'themes.lead': 'The sessions are organized around the following six themes.',
+        'dates.eyebrow': 'Timeline', 'dates.title': 'Key <em>Dates</em>',
+        'dates.lead': 'Confirmed dates will be announced in this timeline and in the News section.',
         'status.done': 'Completed', 'status.active': 'Next', 'status.upcoming': 'Planned',
-        'committees.eyebrow': 'Committees', 'committees.title': 'Organizing and <em>scientific</em> committees',
-        'committees.lead': 'The workshop is run by committees of scholars from different universities.',
-        'committees.organizing': 'Organizing committee', 'committees.scientific': 'Scientific committee',
-        'committees.search': 'Search name or institution', 'committees.empty': 'No member matches your search.',
-        'committees.tbaTitle': 'Committee members will be announced soon',
-        'committees.tbaText': 'The member list will be published here once finalised.',
-        'speakers.eyebrow': 'Invited speakers', 'speakers.title': 'Invited <em>speakers</em>',
-        'speakers.lead': 'Invited speakers delivering the workshop keynote addresses.',
-        'speakers.tba': 'To be announced', 'speakers.tbaNote': 'Details coming soon',
-        'program.eyebrow': 'Programme', 'program.title': 'Two days, <em>in sequence</em>',
-        'program.lead': 'All sessions take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall, Faculty of Economics and Administrative Sciences building, YTU Davutpaşa Campus.',
-        'program.day': 'Day', 'program.note': 'Any changes to the programme will be posted under News.',
-        'type.keynote': 'Keynote', 'type.session': 'Session', 'type.panel': 'Panel', 'type.break': 'Break',
-        'type.ceremony': 'Opening / closing', 'type.registration': 'Registration', 'type.workshop': 'Group work',
-        'news.eyebrow': 'News', 'news.title': 'Latest <em>news</em>', 'news.lead': 'All workshop announcements are published here.',
+        'committees.eyebrow': 'Committee', 'committees.title': 'Organizing <em>Committee</em>',
+        'committees.lead': 'Members of the committee responsible for organizing the workshop.',
+        'speakers.eyebrow': 'Speakers', 'speakers.title': 'Workshop <em>Speakers</em>',
+        'speakers.lead': 'Keynote speakers, panelists, and invited speakers will be announced in this section once confirmed.',
+        'speakers.keynote': 'Keynote Speakers', 'speakers.panelists': 'Panelists', 'speakers.invited': 'Invited Speakers',
+        'speakers.tba': 'To be announced', 'speakers.tbaNote': 'Details will be announced later',
+        'program.eyebrow': 'Program', 'program.title': 'Workshop <em>Program</em>',
+        'program.lead': 'All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the Faculty of Economics and Administrative Sciences building at the YTU Davutpaşa Campus.',
+        'program.day': 'Day', 'program.note': 'Any changes to the program will be announced in the News section.',
+        'type.keynote': 'Keynote', 'type.session': 'Session', 'type.panel': 'Panel',
+        'news.eyebrow': 'News', 'news.title': 'Latest <em>News</em>', 'news.lead': 'All announcements about the workshop are published in this section.',
         'venue.eyebrow': 'Venue and travel', 'venue.title': 'Davutpaşa <em>Campus</em>', 'venue.directions': 'Get directions',
-        'support.eyebrow': 'Support', 'support.title': 'Support and <em>documents</em>',
-        'support.lead': 'Information on support for the workshop and downloadable documents.',
-        'support.contrib': 'How the requested support contributes',
-        'faq.eyebrow': 'Frequently asked', 'faq.title': 'Common <em>questions</em>',
+        'support.eyebrow': 'Support', 'support.title': 'Workshop <em>Support</em>',
+        'support.lead': 'Institutions and organizations supporting the workshop will be listed in this section.',
+        'support.status': 'Content in preparation', 'support.pendingTitle': 'Support information will be published soon',
+        'documents.eyebrow': 'Documents', 'documents.title': 'Workshop <em>Documents</em>',
+        'documents.lead': 'The brochure and the program booklet will be available for download here once they are ready.',
+        'faq.eyebrow': 'Frequently asked questions', 'faq.title': 'Frequently Asked <em>Questions</em>',
         'footer.organizer': 'Organizer', 'footer.event': 'Workshop', 'footer.quick': 'Sections',
-        'footer.contactSoon': 'Contact address coming soon', 'footer.top': 'Back to top'
+        'footer.contactSoon': 'The contact address will be added soon.', 'footer.top': 'Back to top'
       }
     };
 
@@ -1442,28 +1436,30 @@
         activeSection: '',
         hoverStyle: 'opacity: 0',
         aboutTab: 'purpose',
-        committeeTab: 'organizing',
-        search: '',
         dayTab: 0,
         openFaq: 0,
         previewPhase: '',
         now: Date.now(),
 
+        // Sayfa sırasıyla; primary: true olanlar üst menüde görünür, hepsi mobil menüde ve alt bilgide
         navItems: [
-          { id: 'about', key: 'nav.about', primary: true },
+          { id: 'about', key: 'nav.about' },
           { id: 'themes', key: 'nav.themes', primary: true },
-          { id: 'dates', key: 'nav.dates', primary: true },
-          { id: 'committees', key: 'nav.committees', primary: true },
-          { id: 'program', key: 'nav.program', primary: true },
-          { id: 'venue', key: 'nav.venue', primary: true },
+          { id: 'dates', key: 'nav.dates' },
+          { id: 'committees', key: 'nav.committees' },
           { id: 'speakers', key: 'nav.speakers' },
+          { id: 'program', key: 'nav.program', primary: true },
           { id: 'news', key: 'nav.news' },
-          { id: 'support', key: 'nav.support' },
+          { id: 'venue', key: 'nav.venue', primary: true },
+          { id: 'support', key: 'nav.support', primary: true },
+          { id: 'documents', key: 'nav.documents' },
           { id: 'faq', key: 'nav.faq' }
         ],
-        committeeTabs: [
-          { id: 'organizing', key: 'committees.organizing' },
-          { id: 'scientific', key: 'committees.scientific' }
+        // Konuşmacı grupları: slots = gösterilecek kutu sayısı, cols = masaüstünde satırdaki kutu sayısı
+        speakerGroups: [
+          { id: 'keynote', key: 'speakers.keynote', slots: 4, cols: 4 },
+          { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 },
+          { id: 'invited', key: 'speakers.invited', slots: 9, cols: 3 }
         ],
 
         init() {
@@ -1550,6 +1546,8 @@
         icon(name) {
           return '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
         },
+        // TDK: saat noktayla (08.30); İngilizcede iki nokta (08:30)
+        fmtTime(hm) { return this.lang === 'tr' ? hm.replace(':', '.') : hm; },
         initials(name) {
           return name.split(/\s+/).filter((p) => p && !p.endsWith('.')).map((p) => p.charAt(0)).slice(0, 2).join('').toLocaleUpperCase('tr');
         },
@@ -1558,10 +1556,19 @@
           const opts = withWeekday
             ? { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'Europe/Istanbul' }
             : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' };
-          return new Intl.DateTimeFormat(this.lang === 'tr' ? 'tr-TR' : 'en-GB', opts).format(d);
+          return new Intl.DateTimeFormat(this.lang === 'tr' ? 'tr-TR' : 'en-US', opts).format(d);
         },
-        norm(s) {
-          return (s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+        // "1. Gün" / "Day 1"
+        dayLabel(i) { return this.lang === 'tr' ? (i + 1) + '. ' + this.L('program.day') : this.L('program.day') + ' ' + (i + 1); },
+        // Yalnız ana konuşma, oturum ve panel etiketlenir; numara varsa eklenir ("Oturum 1")
+        typeLabel(s) {
+          if (!['keynote', 'session', 'panel'].includes(s.type)) return '';
+          return this.L('type.' + s.type) + (s.n ? ' ' + s.n : '');
+        },
+        // Grubun dolu kayıtları + boş kalan slotlar için yer tutucular
+        slotList(g) {
+          const list = this.data.speakers[g.id] || [];
+          return list.concat(Array.from({ length: Math.max(0, g.slots - list.length) }, () => ({})));
         },
 
         // ---- Faz ----
@@ -1632,15 +1639,7 @@
             return { ...d, status };
           });
         },
-        get timelineDone() { return this.timeline.filter((d) => d.status === 'done').length; },
-
-        // ---- Kurul arama ----
-        get committeeFiltered() {
-          const list = this.data.committees[this.committeeTab];
-          const q = this.norm(this.search.trim());
-          if (!q) return list;
-          return list.filter((m) => this.norm([m.title, m.name, this.t(m.affiliation), this.t(m.role)].join(' ')).includes(q));
-        }
+        get timelineDone() { return this.timeline.filter((d) => d.status === 'done').length; }
       };
     }
   </script>

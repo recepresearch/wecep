@@ -12,10 +12,10 @@ const src = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 const trHead = `<!-- i18n-head -->
   <title>WECEP 2027 · Çevre, Temiz Enerji ve Ekonomi Politikası Çalıştayı</title>
-  <meta name="description" content="Workshop on Environment, Clean Energy, and Economic Policy (WECEP 2027) — 18–19 Ocak 2027, Yıldız Teknik Üniversitesi Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
+  <meta name="description" content="Workshop on Environment, Clean Energy, and Economic Policy (WECEP 2027), 18–19 Ocak 2027, Yıldız Teknik Üniversitesi Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
   <link rel="canonical" href="https://wecep.net/tr/" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://wecep.net/tr/" />
   <meta property="og:description" content="18–19 Ocak 2027 · YTÜ Davutpaşa Kampüsü, İstanbul. Düzenleyen: YTÜ İİBF İktisat Bölümü." />
   <meta property="og:image:alt" content="WECEP 2027 çalıştay görseli" />
