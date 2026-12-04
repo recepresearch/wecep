@@ -295,8 +295,6 @@
     .nav-hover { position: absolute; z-index: 0; top: 50%; left: 0; height: 36px; margin-top: -18px; border-radius: 999px; background: var(--accent-soft); opacity: 0; transition: transform .5s var(--ease), width .5s var(--ease), opacity .35s var(--ease); }
     .nav-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
     @media (min-width: 1120px) { .nav-actions { margin-left: 0; } .menu-btn { display: none !important; } }
-    .nav-cta { display: none; }
-    @media (min-width: 640px) { .nav-cta { display: inline-flex; } }
     .sheet {
       pointer-events: auto; max-width: 1180px; margin: 10px auto 0; padding: 10px;
       border-radius: var(--r-lg); border: 1px solid var(--line);
@@ -400,7 +398,7 @@
     .theme.feature .n, .theme.feature p { color: color-mix(in oklab, var(--accent-ink) 78%, transparent); }
     .theme.feature .chip { background: color-mix(in oklab, var(--accent-ink) 12%, transparent); border-color: color-mix(in oklab, var(--accent-ink) 18%, transparent); color: var(--accent-ink); }
 
-    /* Takvim / duyurular / program satırları */
+    /* Duyuru satırları */
     .row { display: grid; gap: 6px; padding: 22px 26px; transition: background-color .4s var(--ease); }
     @media (hover: hover) { .row:hover { background: color-mix(in oklab, var(--bg-sunken) 40%, transparent); } }
     @media (min-width: 780px) { .row { grid-template-columns: 190px 1fr auto; align-items: center; gap: 28px; } }
@@ -409,11 +407,6 @@
     .row p { margin: 4px 0 0; font-size: 15px; color: var(--ink-3); }
     .row > .pill { justify-self: start; margin-top: 6px; }
     @media (min-width: 780px) { .row > .pill { justify-self: end; margin-top: 0; } }
-    .row.done { opacity: .5; }
-    .row.done h3 { text-decoration: line-through; text-decoration-color: var(--line-strong); }
-    .progress { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 13.5px; color: var(--ink-3); }
-    .progress .bar { flex: 1; max-width: 220px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
-    .progress .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width 1.2s var(--ease); }
 
     /* Kurullar / konuşmacılar */
     .bar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
@@ -440,6 +433,7 @@
     .speakers > .rv { display: flex; }
     .speakers.cols-3 .speaker { aspect-ratio: auto; min-height: 168px; } /* mobil: içerik sığsın */
     @media (min-width: 1024px) { .speakers.cols-3 .speaker { aspect-ratio: 16 / 10; min-height: 0; } }
+    @media (min-width: 1024px) { .speakers.cols-2 .speaker { aspect-ratio: 16 / 9; } } /* 2 ana konuşmacı: geniş kart */
     .spk-group + .spk-group { margin-top: clamp(48px, 6vw, 72px); }
     .spk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .spk-head h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.8rem); letter-spacing: -.015em; }
@@ -596,9 +590,6 @@
         <button type="button" class="icon-btn" @click="toggleTheme($event)" :aria-label="L('a11y.theme')">
           <span class="ico" x-html="theme === 'dark' ? icon('sun') : icon('moon')"></span>
         </button>
-        <a href="#program" class="btn btn-primary sm nav-cta" x-show="phase === 'cfp'">
-          <span x-text="L('cta.program')"></span>
-        </a>
         <button type="button" class="icon-btn menu-btn" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" :aria-label="L('a11y.menu')">
           <span class="ico" x-html="menuOpen ? icon('close') : icon('menu')"></span>
         </button>
@@ -614,7 +605,6 @@
           <span class="ico" x-html="icon('arrow')"></span>
         </a>
       </template>
-      <a href="#program" class="btn btn-primary" x-show="phase === 'cfp'" @click="menuOpen = false" x-text="L('cta.program')"></a>
     </div>
   </header>
 
@@ -769,47 +759,12 @@
       </div>
     </section>
 
-    <!-- ============================== TAKVİM ============================== -->
-    <section id="dates" class="section">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <span class="eyebrow"><b>03</b><i></i><span x-text="L('dates.eyebrow')"></span></span>
-            <h2 class="title" x-html="L('dates.title')"></h2>
-          </div>
-          <div>
-            <p class="lead" x-text="L('dates.lead')"></p>
-            <div class="progress">
-              <span class="num" x-text="timelineDone + ' / ' + timeline.length"></span>
-              <span class="bar"><i :style="'width:' + (timelineDone / timeline.length * 100) + '%'"></i></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="list">
-          <template x-for="item in timeline" :key="item.key">
-            <div class="row" :class="{ done: item.status === 'done' }">
-              <span class="when" x-text="item.date ? formatDate(item.date) : t(item.dateText)"></span>
-              <div>
-                <h3 x-text="t(item.title)"></h3>
-                <p x-text="t(item.desc)"></p>
-              </div>
-              <span class="pill" :class="{ next: item.status === 'active' }">
-                <span class="dot" :class="{ pulse: item.status === 'active' }" x-show="item.status === 'active'" aria-hidden="true"></span>
-                <span x-text="L('status.' + item.status)"></span>
-              </span>
-            </div>
-          </template>
-        </div>
-      </div>
-    </section>
-
     <!-- ============================== KURULLAR ============================== -->
     <section id="committees" class="section tint">
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>04</b><i></i><span x-text="L('committees.eyebrow')"></span></span>
+            <span class="eyebrow"><b>03</b><i></i><span x-text="L('committees.eyebrow')"></span></span>
             <h2 class="title" x-html="L('committees.title')"></h2>
           </div>
           <p class="lead" x-text="L('committees.lead')"></p>
@@ -839,7 +794,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>05</b><i></i><span x-text="L('speakers.eyebrow')"></span></span>
+            <span class="eyebrow"><b>04</b><i></i><span x-text="L('speakers.eyebrow')"></span></span>
             <h2 class="title" x-html="L('speakers.title')"></h2>
           </div>
           <p class="lead" x-text="L('speakers.lead')"></p>
@@ -875,7 +830,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>06</b><i></i><span x-text="L('program.eyebrow')"></span></span>
+            <span class="eyebrow"><b>05</b><i></i><span x-text="L('program.eyebrow')"></span></span>
             <h2 class="title" x-html="L('program.title')"></h2>
           </div>
           <p class="lead" x-text="L('program.lead')"></p>
@@ -916,7 +871,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>07</b><i></i><span x-text="L('news.eyebrow')"></span></span>
+            <span class="eyebrow"><b>06</b><i></i><span x-text="L('news.eyebrow')"></span></span>
             <h2 class="title" x-html="L('news.title')"></h2>
           </div>
           <p class="lead" x-text="L('news.lead')"></p>
@@ -941,7 +896,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>08</b><i></i><span x-text="L('venue.eyebrow')"></span></span>
+            <span class="eyebrow"><b>07</b><i></i><span x-text="L('venue.eyebrow')"></span></span>
             <h2 class="title" x-html="L('venue.title')"></h2>
           </div>
           <p class="lead" x-text="L('venue.lead')"></p>
@@ -1016,7 +971,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>09</b><i></i><span x-text="L('support.eyebrow')"></span></span>
+            <span class="eyebrow"><b>08</b><i></i><span x-text="L('support.eyebrow')"></span></span>
             <h2 class="title" x-html="L('support.title')"></h2>
           </div>
           <p class="lead" x-text="L('support.lead')"></p>
@@ -1034,7 +989,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>10</b><i></i><span x-text="L('documents.eyebrow')"></span></span>
+            <span class="eyebrow"><b>09</b><i></i><span x-text="L('documents.eyebrow')"></span></span>
             <h2 class="title" x-html="L('documents.title')"></h2>
           </div>
           <p class="lead" x-text="L('documents.lead')"></p>
@@ -1056,7 +1011,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>11</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
+            <span class="eyebrow"><b>10</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
             <h2 class="title" x-html="L('faq.title')"></h2>
           </div>
         </div>
@@ -1249,14 +1204,6 @@
           desc: { tr: "Dönüşümün işgücü piyasası, gelir dağılımı ve bölgeler üzerindeki etkileri; kapsayıcı politika tasarımı ve ampirik değerlendirme yöntemleri.", en: "The effects of the transition on labor markets, income distribution, and regions; inclusive policy design; and empirical evaluation methods." },
           keywords: { tr: ["İstihdam", "Gelir dağılımı", "Bölgesel etkiler", "Ampirik yöntemler"], en: ["Employment", "Income distribution", "Regional effects", "Empirical methods"] }
         }
-      ],
-
-      // date boşsa "dateText" gösterilir. Tarihli bir madde geçince öncekiler de tamamlanmış sayılır.
-      importantDates: [
-        { key: "site", date: "2026-10-23T12:00:00+03:00", title: { tr: "Web Sitesinin Yayına Alınması", en: "Website Launch" }, desc: { tr: "Konu, amaç, kapsam, tarih ve yer bilgileri yayımlandı.", en: "The subject, purpose, scope, dates, and venue were published." } },
-        { key: "program", date: "2026-11-28T18:00:00+03:00", title: { tr: "Programın İlanı", en: "Program Announcement" }, desc: { tr: "İki günlük çalıştay programı yayımlandı.", en: "The two-day workshop program was published." } },
-        { key: "event", date: "2027-01-18T08:30:00+03:00", title: { tr: "Çalıştay", en: "Workshop" }, desc: { tr: "18–19 Ocak 2027, Prof. Dr. A. Murat Demircioğlu Konferans Salonu, YTÜ Davutpaşa Kampüsü.", en: "January 18–19, 2027, Prof. Dr. A. Murat Demircioğlu Conference Hall, YTU Davutpaşa Campus." } },
-        { key: "report", date: "", dateText: { tr: "Çalıştay sonrası", en: "After the workshop" }, title: { tr: "Sonuç Raporunun Yayımlanması", en: "Publication of the Outcome Report" }, desc: { tr: "Çalıştay çıktıları bu sitede herkese açık olarak paylaşılacaktır.", en: "The workshop outcomes will be made publicly available on this website." } }
       ],
 
       // Üye: { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Ad Soyad", role: { tr: "...", en: "..." }, affiliation: { tr: "...", en: "..." } }
@@ -1463,7 +1410,7 @@
       tr: {
         'a11y.close': 'Kapat', 'a11y.menu': 'Menü', 'a11y.theme': 'Açık veya koyu tema',
         'common.download': 'İndir', 'common.soon': 'Yakında',
-        'nav.about': 'Hakkında', 'nav.themes': 'Temalar', 'nav.dates': 'Takvim', 'nav.committees': 'Düzenleme Kurulu',
+        'nav.about': 'Hakkında', 'nav.themes': 'Temalar', 'nav.committees': 'Düzenleme Kurulu',
         'nav.program': 'Program', 'nav.venue': 'Mekân', 'nav.speakers': 'Konuşmacılar', 'nav.news': 'Duyurular',
         'nav.support': 'Destekler', 'nav.documents': 'Belgeler', 'nav.faq': 'SSS',
         'cta.program': 'Programı incele', 'cta.about': 'Çalıştay hakkında',
@@ -1478,9 +1425,6 @@
         'about.subject': 'Konu',
         'themes.eyebrow': 'Ana temalar', 'themes.title': 'Çalıştayın <em>Temaları</em>',
         'themes.lead': 'Oturumlar aşağıdaki altı tema çerçevesinde düzenlenmektedir.',
-        'dates.eyebrow': 'Takvim', 'dates.title': 'Önemli <em>Tarihler</em>',
-        'dates.lead': 'Kesinleşen tarihler bu takvimde ve Duyurular bölümünde ilan edilecektir.',
-        'status.done': 'Tamamlandı', 'status.active': 'Sıradaki', 'status.upcoming': 'Planlanan',
         'committees.eyebrow': 'Kurul', 'committees.title': 'Düzenleme <em>Kurulu</em>',
         'committees.lead': 'Çalıştayın düzenlenmesinden sorumlu kurul üyeleri.',
         'speakers.eyebrow': 'Konuşmacılar', 'speakers.title': 'Çalıştayın <em>Konuşmacıları</em>',
@@ -1511,7 +1455,7 @@
       en: {
         'a11y.close': 'Close', 'a11y.menu': 'Menu', 'a11y.theme': 'Light or dark theme',
         'common.download': 'Download', 'common.soon': 'Coming soon',
-        'nav.about': 'About', 'nav.themes': 'Themes', 'nav.dates': 'Timeline', 'nav.committees': 'Organizing Committee',
+        'nav.about': 'About', 'nav.themes': 'Themes', 'nav.committees': 'Organizing Committee',
         'nav.program': 'Program', 'nav.venue': 'Venue', 'nav.speakers': 'Speakers', 'nav.news': 'News',
         'nav.support': 'Support', 'nav.documents': 'Documents', 'nav.faq': 'FAQ',
         'cta.program': 'View program', 'cta.about': 'About the workshop',
@@ -1526,9 +1470,6 @@
         'about.subject': 'Subject',
         'themes.eyebrow': 'Main themes', 'themes.title': 'Workshop <em>Themes</em>',
         'themes.lead': 'The sessions are organized around the following six themes.',
-        'dates.eyebrow': 'Timeline', 'dates.title': 'Key <em>Dates</em>',
-        'dates.lead': 'Confirmed dates will be announced in this timeline and in the News section.',
-        'status.done': 'Completed', 'status.active': 'Next', 'status.upcoming': 'Planned',
         'committees.eyebrow': 'Committee', 'committees.title': 'Organizing <em>Committee</em>',
         'committees.lead': 'Members of the committee responsible for organizing the workshop.',
         'speakers.eyebrow': 'Speakers', 'speakers.title': 'Workshop <em>Speakers</em>',
@@ -1665,7 +1606,6 @@
         navItems: [
           { id: 'about', key: 'nav.about' },
           { id: 'themes', key: 'nav.themes', primary: true },
-          { id: 'dates', key: 'nav.dates' },
           { id: 'committees', key: 'nav.committees' },
           { id: 'speakers', key: 'nav.speakers' },
           { id: 'program', key: 'nav.program', primary: true },
@@ -1677,7 +1617,7 @@
         ],
         // Konuşmacı grupları: slots = gösterilecek kutu sayısı, cols = masaüstünde satırdaki kutu sayısı
         speakerGroups: [
-          { id: 'keynote', key: 'speakers.keynote', slots: 4, cols: 4 },
+          { id: 'keynote', key: 'speakers.keynote', slots: 2, cols: 2 },
           { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 },
           { id: 'invited', key: 'speakers.invited', slots: 9, cols: 3 }
         ],
@@ -1723,7 +1663,7 @@
           });
         },
 
-        // Dil değiştirirken bulunulan bölümü koru (ör. /#dates → /tr/#dates)
+        // Dil değiştirirken bulunulan bölümü koru (ör. /#venue → /tr/#venue)
         keepSection(e) {
           const target = this.activeSection ? '#' + this.activeSection : '';
           if (target) { e.preventDefault(); location.href = e.currentTarget.getAttribute('href') + target; }
@@ -1844,22 +1784,7 @@
         goToDay(i) {
           this.dayTab = i;
           document.getElementById('program').scrollIntoView({ behavior: 'smooth' });
-        },
-
-        // ---- Takvim ----
-        get timeline() {
-          let activeFound = false;
-          // Tarihli bir madde geçtiyse, ondan önceki tarihsiz maddeler de tamamlanmış sayılır
-          const lastDone = this.data.importantDates.reduce((acc, d, i) => (d.date && new Date(d.date).getTime() < this.now ? i : acc), -1);
-          return this.data.importantDates.map((d, i) => {
-            let status;
-            if (i <= lastDone) status = 'done';
-            else if (!activeFound) { status = 'active'; activeFound = true; }
-            else status = 'upcoming';
-            return { ...d, status };
-          });
-        },
-        get timelineDone() { return this.timeline.filter((d) => d.status === 'done').length; }
+        }
       };
     }
   </script>
