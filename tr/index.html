@@ -800,7 +800,7 @@
           <p class="lead" x-text="L('speakers.lead')"></p>
         </div>
 
-        <!-- Gruplar: Ana konuşmacılar (4), Panelistler (2×3), Davetli konuşmacılar (3×3). Slot sayıları speakerGroups içinde. -->
+        <!-- Gruplar: Ana konuşmacılar (2), Panelistler (2×3), Kesinleşen konuşmacılar (3×3). Slot sayıları speakerGroups içinde. -->
         <template x-for="g in speakerGroups" :key="g.id">
           <div class="spk-group" :id="'spk-' + g.id">
             <div class="spk-head">
@@ -1218,11 +1218,21 @@
       },
 
       // Konuşmacılar: boş slotlarda "Belirlenecek" gösterilir. Kayıt: { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Ad Soyad", affiliation: { tr, en } }
-      // Slot sayıları: speakerGroups (ana konuşmacı 4, panelist 6, davetli 9).
+      // Slot sayıları: speakerGroups (ana konuşmacı 2, panelist 6, kesinleşen 9). Sıra listedeki sırayla aynıdır.
       speakers: {
-        keynote: [],
+        keynote: [
+          { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum", en: "Ruhr University Bochum" } },
+          { name: "Marika Palosaari", affiliation: { tr: "UNEP Avrupa Ofisi", en: "UNEP Europe Office" } }
+        ],
         panelists: [],
-        invited: []
+        confirmed: [
+          { name: "Gilles Lafforgue", affiliation: { tr: "TBS Education, Toulouse", en: "TBS Education, Toulouse" } },
+          { name: "Pınar Derin Güre", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
+          { name: "Ebru Voyvoda", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
+          { name: "Etem Karakaya", affiliation: { tr: "Eskişehir Osmangazi Üniversitesi", en: "Eskişehir Osmangazi University" } },
+          { name: "Aykut Attar", affiliation: { tr: "Hacettepe Üniversitesi", en: "Hacettepe University" } },
+          { name: "Linda Nøstbakken", affiliation: { tr: "EAERE Başkanı; Norveç İstatistik Kurumu", en: "EAERE President; Statistics Norway" } }
+        ]
       },
 
       // Program (Ahmet Hoca, 28.11.2026). Tüm oturumlar: Prof. Dr. A. Murat Demircioğlu Konferans Salonu (İİBF).
@@ -1428,8 +1438,8 @@
         'committees.eyebrow': 'Kurul', 'committees.title': 'Düzenleme <em>Kurulu</em>',
         'committees.lead': 'Çalıştayın düzenlenmesinden sorumlu kurul üyeleri.',
         'speakers.eyebrow': 'Konuşmacılar', 'speakers.title': 'Çalıştayın <em>Konuşmacıları</em>',
-        'speakers.lead': 'Ana konuşmacılar, panelistler ve davetli konuşmacılar kesinleştikçe bu bölümde ilan edilecektir.',
-        'speakers.keynote': 'Ana Konuşmacılar', 'speakers.panelists': 'Panelistler', 'speakers.invited': 'Davetli Konuşmacılar',
+        'speakers.lead': 'Katılımı kesinleşen konuşmacılar aşağıda yer almaktadır. Panelistler ve diğer konuşmacılar kesinleştikçe bu bölümde ilan edilecektir.',
+        'speakers.keynote': 'Ana Konuşmacılar', 'speakers.panelists': 'Panelistler', 'speakers.confirmed': 'Kesinleşen Konuşmacılar',
         'speakers.tba': 'Belirlenecek', 'speakers.tbaNote': 'Daha sonra açıklanacaktır',
         'program.eyebrow': 'Program', 'program.title': 'Çalıştay <em>Programı</em>',
         'program.lead': "Tüm oturumlar YTÜ Davutpaşa Kampüsü İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.",
@@ -1473,8 +1483,8 @@
         'committees.eyebrow': 'Committee', 'committees.title': 'Organizing <em>Committee</em>',
         'committees.lead': 'Members of the committee responsible for organizing the workshop.',
         'speakers.eyebrow': 'Speakers', 'speakers.title': 'Workshop <em>Speakers</em>',
-        'speakers.lead': 'Keynote speakers, panelists, and invited speakers will be announced in this section once confirmed.',
-        'speakers.keynote': 'Keynote Speakers', 'speakers.panelists': 'Panelists', 'speakers.invited': 'Invited Speakers',
+        'speakers.lead': 'Confirmed speakers are listed below. Panelists and other speakers will be announced in this section once confirmed.',
+        'speakers.keynote': 'Keynote Speakers', 'speakers.panelists': 'Panelists', 'speakers.confirmed': 'Confirmed Speakers',
         'speakers.tba': 'To be announced', 'speakers.tbaNote': 'Details will be announced later',
         'program.eyebrow': 'Program', 'program.title': 'Workshop <em>Program</em>',
         'program.lead': 'All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the Faculty of Economics and Administrative Sciences building at the YTU Davutpaşa Campus.',
@@ -1619,7 +1629,7 @@
         speakerGroups: [
           { id: 'keynote', key: 'speakers.keynote', slots: 2, cols: 2 },
           { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 },
-          { id: 'invited', key: 'speakers.invited', slots: 9, cols: 3 }
+          { id: 'confirmed', key: 'speakers.confirmed', slots: 9, cols: 3 }
         ],
 
         init() {
