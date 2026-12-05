@@ -421,10 +421,7 @@
     .members { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
     @media (min-width: 1024px) { .members { grid-template-columns: repeat(4, 1fr); } }
     .member { overflow: hidden; display: flex; flex-direction: column; }
-    .member .ph { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, var(--bg-sunken), color-mix(in oklab, var(--bg-sunken) 55%, var(--bg-elev))); }
-    .member .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .member .mono { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; color: var(--ink-3); }
-    .member .meta { padding: 16px 18px 18px; }
+    .member .meta { padding: 20px 22px 22px; }
     .member .meta small { display: block; min-height: 1.3em; font-size: 13px; color: var(--ink-3); }
     .member .meta b { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; line-height: 1.3; }
     .member .meta span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
@@ -759,42 +756,12 @@
       </div>
     </section>
 
-    <!-- ============================== KURULLAR ============================== -->
-    <section id="committees" class="section tint">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <span class="eyebrow"><b>03</b><i></i><span x-text="L('committees.eyebrow')"></span></span>
-            <h2 class="title" x-html="L('committees.title')"></h2>
-          </div>
-          <p class="lead" x-text="L('committees.lead')"></p>
-        </div>
-
-        <!-- Fotoğraf: committees.organizing[].photo = "/assets/img/people/ad-soyad.jpg" (dikey, en az 800 px). Boşsa baş harfler görünür. -->
-        <div class="members">
-          <template x-for="m in data.committees.organizing" :key="m.name">
-            <article class="card member">
-              <div class="ph">
-                <img x-show="m.photo" :src="m.photo || null" :alt="m.name" loading="lazy" />
-                <span class="mono" x-show="!m.photo" x-text="initials(m.name)" aria-hidden="true"></span>
-              </div>
-              <div class="meta">
-                <small x-text="m.title ? t(m.title) : (m.role ? t(m.role) : '')"></small>
-                <b x-text="m.name"></b>
-                <span x-text="t(m.affiliation)"></span>
-              </div>
-            </article>
-          </template>
-        </div>
-      </div>
-    </section>
-
     <!-- ============================== KONUŞMACILAR ============================== -->
     <section id="speakers" class="section">
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>04</b><i></i><span x-text="L('speakers.eyebrow')"></span></span>
+            <span class="eyebrow"><b>03</b><i></i><span x-text="L('speakers.eyebrow')"></span></span>
             <h2 class="title" x-html="L('speakers.title')"></h2>
           </div>
           <p class="lead" x-text="L('speakers.lead')"></p>
@@ -830,7 +797,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>05</b><i></i><span x-text="L('program.eyebrow')"></span></span>
+            <span class="eyebrow"><b>04</b><i></i><span x-text="L('program.eyebrow')"></span></span>
             <h2 class="title" x-html="L('program.title')"></h2>
           </div>
           <p class="lead" x-text="L('program.lead')"></p>
@@ -871,7 +838,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>06</b><i></i><span x-text="L('news.eyebrow')"></span></span>
+            <span class="eyebrow"><b>05</b><i></i><span x-text="L('news.eyebrow')"></span></span>
             <h2 class="title" x-html="L('news.title')"></h2>
           </div>
           <p class="lead" x-text="L('news.lead')"></p>
@@ -896,7 +863,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>07</b><i></i><span x-text="L('venue.eyebrow')"></span></span>
+            <span class="eyebrow"><b>06</b><i></i><span x-text="L('venue.eyebrow')"></span></span>
             <h2 class="title" x-html="L('venue.title')"></h2>
           </div>
           <p class="lead" x-text="L('venue.lead')"></p>
@@ -971,7 +938,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>08</b><i></i><span x-text="L('support.eyebrow')"></span></span>
+            <span class="eyebrow"><b>07</b><i></i><span x-text="L('support.eyebrow')"></span></span>
             <h2 class="title" x-html="L('support.title')"></h2>
           </div>
           <p class="lead" x-text="L('support.lead')"></p>
@@ -989,7 +956,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>09</b><i></i><span x-text="L('documents.eyebrow')"></span></span>
+            <span class="eyebrow"><b>08</b><i></i><span x-text="L('documents.eyebrow')"></span></span>
             <h2 class="title" x-html="L('documents.title')"></h2>
           </div>
           <p class="lead" x-text="L('documents.lead')"></p>
@@ -1011,7 +978,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <span class="eyebrow"><b>10</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
+            <span class="eyebrow"><b>09</b><i></i><span x-text="L('faq.eyebrow')"></span></span>
             <h2 class="title" x-html="L('faq.title')"></h2>
           </div>
         </div>
@@ -1026,6 +993,31 @@
                 <p class="faq-a" x-text="t(f.a)"></p>
               </div>
             </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== KURULLAR ============================== -->
+    <section id="committees" class="section tint">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <span class="eyebrow"><b>10</b><i></i><span x-text="L('committees.eyebrow')"></span></span>
+            <h2 class="title" x-html="L('committees.title')"></h2>
+          </div>
+          <p class="lead" x-text="L('committees.lead')"></p>
+        </div>
+
+        <div class="members">
+          <template x-for="m in data.committees.organizing" :key="m.name">
+            <article class="card member">
+              <div class="meta">
+                <small x-text="m.title ? t(m.title) : (m.role ? t(m.role) : '')"></small>
+                <b x-text="m.name"></b>
+                <span x-text="t(m.affiliation)"></span>
+              </div>
+            </article>
           </template>
         </div>
       </div>
@@ -1210,10 +1202,10 @@
       // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI kurumdan olmalı.
       committees: {
         organizing: [
-          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", photo: "", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", photo: "", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
-          { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", photo: "", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
-          { name: "Selahattin İlhan", photo: "", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
+          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
+          { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
         ]
       },
 
@@ -1221,17 +1213,18 @@
       // Slot sayıları: speakerGroups (ana konuşmacı 2, panelist 6, kesinleşen 9). Sıra listedeki sırayla aynıdır.
       speakers: {
         keynote: [
-          { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum", en: "Ruhr University Bochum" } },
-          { name: "Marika Palosaari", affiliation: { tr: "UNEP Avrupa Ofisi", en: "UNEP Europe Office" } }
+          { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum", en: "Ruhr University Bochum" } }
         ],
         panelists: [],
         confirmed: [
-          { name: "Gilles Lafforgue", affiliation: { tr: "TBS Education, Toulouse", en: "TBS Education, Toulouse" } },
-          { name: "Pınar Derin Güre", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
           { name: "Ebru Voyvoda", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
+          { name: "Erinç Yeldan", affiliation: { tr: "Kadir Has Üniversitesi", en: "Kadir Has University" } },
           { name: "Etem Karakaya", affiliation: { tr: "Eskişehir Osmangazi Üniversitesi", en: "Eskişehir Osmangazi University" } },
-          { name: "Aykut Attar", affiliation: { tr: "Hacettepe Üniversitesi", en: "Hacettepe University" } },
-          { name: "Linda Nøstbakken", affiliation: { tr: "EAERE Başkanı; Norveç İstatistik Kurumu", en: "EAERE President; Statistics Norway" } }
+          { name: "Julie Metta", affiliation: { tr: "Zürih Uygulamalı Bilimler Üniversitesi", en: "Zurich University of Applied Sciences" } },
+          { name: "Berk Öktem", affiliation: { tr: "Université Paris-Saclay", en: "Université Paris-Saclay" } },
+          { name: "Ulaş Karakoç", affiliation: { tr: "Kadir Has Üniversitesi", en: "Kadir Has University" } },
+          { name: "Sezgin Polat", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
+          { name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
         ]
       },
 
@@ -1616,14 +1609,14 @@
         navItems: [
           { id: 'about', key: 'nav.about' },
           { id: 'themes', key: 'nav.themes', primary: true },
-          { id: 'committees', key: 'nav.committees' },
           { id: 'speakers', key: 'nav.speakers' },
           { id: 'program', key: 'nav.program', primary: true },
           { id: 'news', key: 'nav.news' },
           { id: 'venue', key: 'nav.venue', primary: true },
           { id: 'support', key: 'nav.support', primary: true },
           { id: 'documents', key: 'nav.documents' },
-          { id: 'faq', key: 'nav.faq' }
+          { id: 'faq', key: 'nav.faq' },
+          { id: 'committees', key: 'nav.committees' }
         ],
         // Konuşmacı grupları: slots = gösterilecek kutu sayısı, cols = masaüstünde satırdaki kutu sayısı
         speakerGroups: [
