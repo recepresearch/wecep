@@ -426,11 +426,9 @@
     .member .meta b { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; line-height: 1.3; }
     .member .meta span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
     .speakers { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 1024px) { .speakers.cols-4 { grid-template-columns: repeat(4, 1fr); } .speakers.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .speakers.cols-4 { grid-template-columns: repeat(4, 1fr); } .speakers.cols-3 { grid-template-columns: repeat(3, 1fr); } .speakers.cols-5 { grid-template-columns: repeat(5, 1fr); } }
     .speakers > .rv { display: flex; }
-    .speakers.cols-3 .speaker { aspect-ratio: auto; min-height: 168px; } /* mobil: içerik sığsın */
-    @media (min-width: 1024px) { .speakers.cols-3 .speaker { aspect-ratio: 16 / 10; min-height: 0; } }
-    @media (min-width: 1024px) { .speakers.cols-2 .speaker { aspect-ratio: 16 / 9; } } /* 2 ana konuşmacı: geniş kart */
+    .speakers .speaker { aspect-ratio: auto; min-height: 132px; gap: 22px; } /* kompakt kart: boşluk azaltıldı */
     .spk-group + .spk-group { margin-top: clamp(48px, 6vw, 72px); }
     .spk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .spk-head h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.8rem); letter-spacing: -.015em; }
@@ -767,7 +765,7 @@
           <p class="lead" x-text="L('speakers.lead')"></p>
         </div>
 
-        <!-- Gruplar: Ana konuşmacılar (2), Panelistler (2×3), Kesinleşen konuşmacılar (3×3). Slot sayıları speakerGroups içinde. -->
+        <!-- Gruplar: Ana konuşmacılar (2), Kesinleşen konuşmacılar (2×5), Panelistler (2×3). Slot sayıları speakerGroups içinde. -->
         <template x-for="g in speakerGroups" :key="g.id">
           <div class="spk-group" :id="'spk-' + g.id">
             <div class="spk-head">
@@ -780,7 +778,7 @@
                   <article class="card lift speaker">
                     <span class="n num" x-text="String(i + 1).padStart(2, '0')"></span>
                     <div>
-                      <b x-text="sp.name ? (sp.title ? t(sp.title) + ' ' : '') + sp.name : L('speakers.tba')"></b>
+                      <b x-text="sp.name ? (sp.title ? t(sp.title) + ' ' : '') + t(sp.name) : L('speakers.tba')"></b>
                       <small x-text="sp.name ? t(sp.affiliation) : L('speakers.tbaNote')"></small>
                     </div>
                   </article>
@@ -803,7 +801,12 @@
           <p class="lead" x-text="L('program.lead')"></p>
         </div>
 
-        <div>
+        <div class="card pending" x-show="!data.meta.programPublished">
+          <h3 x-text="L('program.soonTitle')"></h3>
+          <p x-text="L('program.soonText')"></p>
+        </div>
+
+        <div x-show="data.meta.programPublished">
           <div class="bar-top">
             <div class="seg" role="tablist" x-data="segmented()" x-effect="lang; dayTab; $nextTick(() => update($el))">
               <span class="thumb" :style="thumb" aria-hidden="true"></span>
@@ -844,7 +847,7 @@
           <p class="lead" x-text="L('news.lead')"></p>
         </div>
         <div class="list">
-          <template x-for="(n, ni) in data.news" :key="ni">
+          <template x-for="(n, ni) in data.news.filter((x) => !x.requiresProgram || data.meta.programPublished)" :key="ni">
             <article class="row">
               <time class="when" :datetime="n.date" x-text="formatDate(n.date)"></time>
               <div>
@@ -1091,6 +1094,8 @@
         startDate: "2027-01-18T08:30:00+03:00",
         endDate: "2027-01-19T15:15:00+03:00",
         phaseOverride: "",
+        // false: Program bölümünde ayrıntılı akış gizlenir, "yakında" kartı gösterilir. Yeniden yayımlamak için true yapın.
+        programPublished: false,
         facts: [
           { key: "date", label: { tr: "Tarih", en: "Dates" }, value: { tr: "18–19 Ocak 2027, Pazartesi–Salı", en: "January 18–19, 2027, Monday–Tuesday" } },
           { key: "venue", label: { tr: "Yer", en: "Venue" }, value: { tr: "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü", en: "Yildiz Technical University, Davutpaşa Campus" } },
@@ -1133,7 +1138,7 @@
             id: "scope", label: { tr: "Kapsam", en: "Scope" },
             items: [
               { tr: "İki gün sürecek, yüz yüze bir bilimsel çalıştay.", en: "A two-day, in-person scientific workshop." },
-              { tr: "İki ana konuşma, üç oturum ve iki panelden oluşan bir program.", en: "A program of two keynote addresses, three sessions, and two panels." },
+              { tr: "İki ana konuşma, akademik oturumlar ve iki panelden oluşan bir program.", en: "A program of two keynote addresses, academic sessions, and two panels." },
               { tr: "Çevre ekonomisi, enerji piyasaları, karbon fiyatlandırması, yeşil finans, enerji ve makroekonomi ile adil dönüşüm temaları.", en: "Themes covering environmental economics, energy markets, carbon pricing, green finance, energy and the macroeconomy, and the just transition." },
               { tr: "Tartışmaların derleneceği bir sonuç raporu.", en: "An outcome report compiling the discussions." }
             ]
@@ -1148,8 +1153,8 @@
           {
             id: "format", label: { tr: "Yöntem", en: "Format" },
             text: {
-              tr: "Her gün bir ana konuşmayla başlar; oturumlar ve panellerle devam eder. Ayrıntılı akış Program bölümünde yer almaktadır.",
-              en: "Each day opens with a keynote address, followed by sessions and panels. The full schedule is available in the Program section."
+              tr: "Her gün bir ana konuşmayla başlar; oturumlar ve panellerle devam eder. Ayrıntılı program yakında Program bölümünde yayımlanacaktır.",
+              en: "Each day opens with a keynote address, followed by sessions and panels. The detailed schedule will be published in the Program section soon."
             }
           },
           {
@@ -1210,20 +1215,23 @@
       },
 
       // Konuşmacılar: boş slotlarda "Belirlenecek" gösterilir. Kayıt: { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Ad Soyad", affiliation: { tr, en } }
-      // Slot sayıları: speakerGroups (ana konuşmacı 2, panelist 6, kesinleşen 9). Sıra listedeki sırayla aynıdır.
+      // Slot sayıları: speakerGroups (ana konuşmacı 2, panelist 6, kesinleşen 10). Sıra listedeki sırayla aynıdır.
       speakers: {
         keynote: [
-          { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum", en: "Ruhr University Bochum" } }
+          { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum", en: "Ruhr University Bochum" } },
+          { name: { tr: "UNEP Konuşmacısı", en: "UNEP Speaker" }, affiliation: { tr: "BM Çevre Programı (UNEP) · Teyit bekleniyor", en: "UN Environment Programme (UNEP) · Awaiting confirmation" } }
         ],
         panelists: [],
         confirmed: [
           { name: "Ebru Voyvoda", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
           { name: "Erinç Yeldan", affiliation: { tr: "Kadir Has Üniversitesi", en: "Kadir Has University" } },
           { name: "Etem Karakaya", affiliation: { tr: "Eskişehir Osmangazi Üniversitesi", en: "Eskişehir Osmangazi University" } },
+          { name: "Aykut Attar", affiliation: { tr: "Hacettepe Üniversitesi", en: "Hacettepe University" } },
           { name: "Julie Metta", affiliation: { tr: "Zürih Uygulamalı Bilimler Üniversitesi", en: "Zurich University of Applied Sciences" } },
           { name: "Berk Öktem", affiliation: { tr: "Université Paris-Saclay", en: "Université Paris-Saclay" } },
           { name: "Ulaş Karakoç", affiliation: { tr: "Kadir Has Üniversitesi", en: "Kadir Has University" } },
           { name: "Sezgin Polat", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
+          { name: "Sylwia Bialek-Gregory", affiliation: { tr: "EWI, Köln Üniversitesi", en: "EWI, University of Cologne" } },
           { name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
         ]
       },
@@ -1262,7 +1270,7 @@
       // Duyurular — en yeni en üstte
       news: [
         {
-          date: "2026-11-28",
+          date: "2026-11-28", requiresProgram: true, // program gizliyken bu duyuru da gizlenir
           title: { tr: "Program Açıklandı", en: "Program Announced" },
           text: {
             tr: "İki günlük çalıştay programı yayımlandı. Tüm oturumlar YTÜ İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda gerçekleştirilecektir.",
@@ -1437,6 +1445,7 @@
         'program.eyebrow': 'Program', 'program.title': 'Çalıştay <em>Programı</em>',
         'program.lead': "Tüm oturumlar YTÜ Davutpaşa Kampüsü İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.",
         'program.day': 'Gün', 'program.note': 'Programda yapılacak değişiklikler Duyurular bölümünde paylaşılacaktır.',
+        'program.soonTitle': 'Ayrıntılı program yakında', 'program.soonText': 'Oturumlar, konuşmalar ve paneller kesinleştiğinde ayrıntılı program bu bölümde yayımlanacaktır.',
         'type.keynote': 'Ana Konuşma', 'type.session': 'Oturum', 'type.panel': 'Panel',
         'news.eyebrow': 'Duyurular', 'news.title': 'Güncel <em>Duyurular</em>', 'news.lead': 'Çalıştayla ilgili tüm duyurular bu bölümde yayımlanmaktadır.',
         'venue.eyebrow': 'Mekân ve ulaşım', 'venue.title': 'Davutpaşa <em>Kampüsü</em>',
@@ -1482,6 +1491,7 @@
         'program.eyebrow': 'Program', 'program.title': 'Workshop <em>Program</em>',
         'program.lead': 'All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the Faculty of Economics and Administrative Sciences building at the YTU Davutpaşa Campus.',
         'program.day': 'Day', 'program.note': 'Any changes to the program will be announced in the News section.',
+        'program.soonTitle': 'Detailed program coming soon', 'program.soonText': 'The detailed program will be published in this section once the sessions, talks, and panels are finalized.',
         'type.keynote': 'Keynote', 'type.session': 'Session', 'type.panel': 'Panel',
         'news.eyebrow': 'News', 'news.title': 'Latest <em>News</em>', 'news.lead': 'All announcements about the workshop are published in this section.',
         'venue.eyebrow': 'Venue and travel', 'venue.title': 'Davutpaşa <em>Campus</em>',
@@ -1621,8 +1631,8 @@
         // Konuşmacı grupları: slots = gösterilecek kutu sayısı, cols = masaüstünde satırdaki kutu sayısı
         speakerGroups: [
           { id: 'keynote', key: 'speakers.keynote', slots: 2, cols: 2 },
-          { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 },
-          { id: 'confirmed', key: 'speakers.confirmed', slots: 9, cols: 3 }
+          { id: 'confirmed', key: 'speakers.confirmed', slots: 10, cols: 5 },
+          { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 }
         ],
 
         init() {
