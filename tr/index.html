@@ -765,12 +765,12 @@
           <p class="lead" x-text="L('speakers.lead')"></p>
         </div>
 
-        <!-- Gruplar: Ana konuşmacılar (2), Kesinleşen konuşmacılar (2×5), Panelistler (2×3). Slot sayıları speakerGroups içinde. -->
+        <!-- Gruplar: Ana konuşmacılar (2), Kesinleşen konuşmacılar (2×5), 1. ve 2. gün panelleri (moderatör + 3 panelist). Slot sayıları speakerGroups içinde. -->
         <template x-for="g in speakerGroups" :key="g.id">
           <div class="spk-group" :id="'spk-' + g.id">
             <div class="spk-head">
               <h3 x-text="L(g.key)"></h3>
-              <span class="num" x-text="data.speakers[g.id].length + ' / ' + g.slots"></span>
+              <span class="num" x-text="data.speakers[g.id].filter((x) => x.name).length + ' / ' + g.slots"></span>
             </div>
             <div class="speakers" :class="'cols-' + g.cols">
               <template x-for="(sp, i) in slotList(g)" :key="g.id + '-' + i">
@@ -779,7 +779,7 @@
                     <span class="n num" x-text="String(i + 1).padStart(2, '0')"></span>
                     <div>
                       <b x-text="sp.name ? (sp.title ? t(sp.title) + ' ' : '') + t(sp.name) : L('speakers.tba')"></b>
-                      <small x-text="sp.name ? t(sp.affiliation) : L('speakers.tbaNote')"></small>
+                      <small x-text="sp.name ? t(sp.affiliation) : (sp.tbaNote ? t(sp.tbaNote) : L('speakers.tbaNote'))"></small>
                     </div>
                   </article>
                 </div>
@@ -1221,7 +1221,15 @@
           { name: "Andreas Löschel", affiliation: { tr: "Ruhr Üniversitesi Bochum · RWI – Leibniz Ekonomik Araştırmalar Enstitüsü · Alman Federal Hükümeti Enerji Dönüşümü İzleme Uzmanlar Komisyonu Başkanı · IPCC Baş Yazarı (5. ve 6. Değerlendirme Raporları)", en: "Ruhr University Bochum · RWI – Leibniz Institute for Economic Research · Chair, German Federal Government's Expert Commission on Energy Transition Monitoring · IPCC Lead Author (AR5, AR6)" } },
           { name: { tr: "UNEP Konuşmacısı", en: "UNEP Speaker" }, affiliation: { tr: "BM Çevre Programı (UNEP) · Teyit bekleniyor", en: "UN Environment Programme (UNEP) · Awaiting confirmation" } }
         ],
-        panelists: [],
+        // Paneller: ilk kayıt moderatör, ardından 3 panelist. İsmi belli olmayan moderatör için yalnızca tbaNote yazılır.
+        panel1: [
+          { tbaNote: { tr: "Moderatör · Daha sonra açıklanacaktır", en: "Moderator · To be announced" } },
+          { name: "Andreas Löschel", affiliation: { tr: "Panelist · Ruhr Üniversitesi Bochum", en: "Panelist · Ruhr University Bochum" } },
+          { name: "Erinç Yeldan", affiliation: { tr: "Panelist · Kadir Has Üniversitesi", en: "Panelist · Kadir Has University" } }
+        ],
+        panel2: [
+          { name: "Burçhan Sakarya", affiliation: { tr: "Moderatör · Başkent Üniversitesi", en: "Moderator · Başkent University" } }
+        ],
         confirmed: [
           { name: "Ebru Voyvoda", affiliation: { tr: "Orta Doğu Teknik Üniversitesi", en: "Middle East Technical University" } },
           { name: "Erinç Yeldan", affiliation: { tr: "Kadir Has Üniversitesi", en: "Kadir Has University" } },
@@ -1261,7 +1269,7 @@
             { start: "10:15", end: "10:40", type: "break", title: { tr: "Kahve Molası", en: "Coffee Break" } },
             { start: "10:40", end: "12:00", type: "session", n: 3, title: { tr: "Türkiye–AB İklim Politikaları, Karbon Fiyatlandırması ve Uluslararası Ticaret", en: "Türkiye–EU Climate Policies, Carbon Pricing, and International Trade" } },
             { start: "12:00", end: "14:00", type: "break", title: { tr: "Öğle Yemeği", en: "Lunch" } },
-            { start: "14:00", end: "15:00", type: "panel", n: 2, title: { tr: "Türkiye'de Yeşil Dönüşümün Finansmanı ve Yatırım İhtiyaçları", en: "Financing Türkiye's Green Transition and Investment Needs" } },
+            { start: "14:00", end: "15:00", type: "panel", n: 2, title: { tr: "Türkiye'de Yeşil Dönüşümün Finansmanı ve Yatırım İhtiyaçları", en: "Financing Türkiye's Green Transition and Investment Needs" }, note: { tr: "Moderatör: Burçhan Sakarya (Başkent Üniversitesi)", en: "Moderator: Burçhan Sakarya (Başkent University)" } },
             { start: "15:00", end: "15:15", type: "ceremony", title: { tr: "Kapanış Konuşması", en: "Closing Remarks" } }
           ]
         }
@@ -1440,7 +1448,7 @@
         'committees.lead': 'Çalıştayın düzenlenmesinden sorumlu kurul üyeleri.',
         'speakers.eyebrow': 'Konuşmacılar', 'speakers.title': 'Çalıştayın <em>Konuşmacıları</em>',
         'speakers.lead': 'Katılımı kesinleşen konuşmacılar aşağıda yer almaktadır. Panelistler ve diğer konuşmacılar kesinleştikçe bu bölümde ilan edilecektir.',
-        'speakers.keynote': 'Ana Konuşmacılar', 'speakers.panelists': 'Panelistler', 'speakers.confirmed': 'Kesinleşen Konuşmacılar',
+        'speakers.keynote': 'Ana Konuşmacılar', 'speakers.panelists': 'Panelistler', 'speakers.panel1': '1. Gün Paneli · 18 Ocak', 'speakers.panel2': '2. Gün Paneli · 19 Ocak', 'speakers.confirmed': 'Kesinleşen Konuşmacılar',
         'speakers.tba': 'Belirlenecek', 'speakers.tbaNote': 'Daha sonra açıklanacaktır',
         'program.eyebrow': 'Program', 'program.title': 'Çalıştay <em>Programı</em>',
         'program.lead': "Tüm oturumlar YTÜ Davutpaşa Kampüsü İİBF binasındaki Prof. Dr. A. Murat Demircioğlu Konferans Salonu'nda yapılacaktır.",
@@ -1486,7 +1494,7 @@
         'committees.lead': 'Members of the committee responsible for organizing the workshop.',
         'speakers.eyebrow': 'Speakers', 'speakers.title': 'Workshop <em>Speakers</em>',
         'speakers.lead': 'Confirmed speakers are listed below. Panelists and other speakers will be announced in this section once confirmed.',
-        'speakers.keynote': 'Keynote Speakers', 'speakers.panelists': 'Panelists', 'speakers.confirmed': 'Confirmed Speakers',
+        'speakers.keynote': 'Keynote Speakers', 'speakers.panelists': 'Panelists', 'speakers.panel1': 'Day 1 Panel · January 18', 'speakers.panel2': 'Day 2 Panel · January 19', 'speakers.confirmed': 'Confirmed Speakers',
         'speakers.tba': 'To be announced', 'speakers.tbaNote': 'Details will be announced later',
         'program.eyebrow': 'Program', 'program.title': 'Workshop <em>Program</em>',
         'program.lead': 'All sessions will take place in the Prof. Dr. A. Murat Demircioğlu Conference Hall in the Faculty of Economics and Administrative Sciences building at the YTU Davutpaşa Campus.',
@@ -1632,7 +1640,8 @@
         speakerGroups: [
           { id: 'keynote', key: 'speakers.keynote', slots: 2, cols: 2 },
           { id: 'confirmed', key: 'speakers.confirmed', slots: 10, cols: 5 },
-          { id: 'panelists', key: 'speakers.panelists', slots: 6, cols: 3 }
+          { id: 'panel1', key: 'speakers.panel1', slots: 4, cols: 4 },
+          { id: 'panel2', key: 'speakers.panel2', slots: 4, cols: 4 }
         ],
 
         init() {
