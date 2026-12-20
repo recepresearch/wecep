@@ -422,6 +422,8 @@
     .member { overflow: hidden; display: flex; flex-direction: column; }
     .member .meta { padding: 20px 22px 22px; }
     .member .meta small { display: block; min-height: 1.3em; font-size: 13px; color: var(--ink-3); }
+    .member.chair { box-shadow: inset 0 0 0 1.5px var(--sun-ink); }
+    .member.chair .meta small { color: var(--sun-ink); font-weight: 600; }
     .member .meta b { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; line-height: 1.3; }
     .member .meta span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
     .speakers { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
@@ -1013,9 +1015,9 @@
 
         <div class="members">
           <template x-for="m in data.committees.organizing" :key="m.name">
-            <article class="card member">
+            <article class="card member" :class="m.chair && 'chair'">
               <div class="meta">
-                <small x-text="m.title ? t(m.title) : (m.role ? t(m.role) : '')"></small>
+                <small x-text="[m.role ? t(m.role) : '', m.title ? t(m.title) : ''].filter(Boolean).join(' · ')"></small>
                 <b x-text="m.name"></b>
                 <span x-text="t(m.affiliation)"></span>
               </div>
@@ -1206,7 +1208,7 @@
       // TÜBİTAK 2223-B 4.1.10: düzenleme kurulu EN AZ 3 FARKLI kurumdan olmalı.
       committees: {
         organizing: [
-          { title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
+          { chair: true, role: { tr: "Başkan", en: "Chair" }, title: { tr: "Prof. Dr.", en: "Prof." }, name: "Tunç Durmaz", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
           { title: { tr: "Doç. Dr.", en: "Assoc. Prof." }, name: "Bilge Öztürk Göktuna", affiliation: { tr: "Galatasaray Üniversitesi", en: "Galatasaray University" } },
           { title: { tr: "Arş. Gör.", en: "Res. Asst." }, name: "Ahmet Şahin", affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } },
           { name: "Selahattin İlhan", role: { tr: "Lisans Öğrencisi", en: "Undergraduate Student" }, affiliation: { tr: "Yıldız Teknik Üniversitesi", en: "Yildiz Technical University" } }
